@@ -26,19 +26,19 @@
 
   const CATEGORY_ORDER = ["languages", "backend", "frontend", "ai", "databases", "cloud", "tools"];
   const CATEGORY_LABELS = {
-    languages: "Languages",
-    language: "Languages",
-    backend: "Backend",
+    languages: "Programming Languages",
+    language: "Programming Languages",
+    backend: "Backend Frameworks",
     frontend: "Frontend",
-    ai: "AI & LLM",
-    llm: "AI & LLM",
+    ai: "AI & LLM Orchestration",
+    llm: "AI & LLM Orchestration",
     ml: "Machine learning",
     databases: "Databases",
     database: "Databases",
     db: "Databases",
     cloud: "Cloud",
-    devops: "Tools",
-    tools: "Tools",
+    devops: "DevOps & Tools",
+    tools: "DevOps & Tools",
   };
   const CATEGORY_MERGE = { devops: "tools", language: "languages", database: "databases", db: "databases", llm: "ai" };
   const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -168,6 +168,10 @@
       location: clean(row.location) || clean(data && data.contact && data.contact.location),
       linkedin: social(socials, /linkedin/i),
       github: social(socials, /github/i),
+      others: (socials || [])
+        .filter((row) => !/linkedin|github/i.test(`${row.name || ""} ${row.icon || ""}`))
+        .map((row) => ({ label: clean(row.name) || displayUrl(safeUrl(row.url)), url: safeUrl(row.url) }))
+        .filter((row) => row.url && !/^mailto:|^tel:/i.test(row.url)),
       download: safeUrl(row.resume_download_link) || safeUrl(data && data.contact && data.contact.resumeLink),
       summary,
       experience: newestFirst(Array.isArray(row.experience) ? row.experience : []).map((entry) => ({
@@ -205,7 +209,7 @@
   }
 
   function contactItem(href, iconName, label, external) {
-    const attrs = external ? ' target="_blank" rel="noopener"' : "";
+    const attrs = external ? ` target="_blank" rel="noopener" data-print="${esc(href.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}"` : "";
     const inner = `${icon(iconName)}<span>${esc(label)}</span>`;
     if (!href) return `<li class="resume-contact-item">${inner}</li>`;
     return `<li><a class="resume-contact-item" href="${esc(href)}"${attrs}>${inner}</a></li>`;
@@ -224,7 +228,7 @@
       r.location && contactItem("", "pin", r.location),
       r.linkedin && contactItem(r.linkedin, "linkedin", "LinkedIn", true),
       r.github && contactItem(r.github, "github", "GitHub", true),
-    ].filter(Boolean).join("");
+    ].filter(Boolean).join("") + r.others.map((row) => `<li class="resume-print-only">${contactItem(row.url, "link", row.label, true).replace(/^<li>|<\/li>$/g, "")}</li>`).join("");
 
     const actions = `<div class="resume-actions">${
       r.download
@@ -239,8 +243,8 @@
           .map(
             (e) => `<li class="resume-entry">
               <div class="resume-entry-head">
-                <h4 class="resume-entry-title">${esc(e.role)}</h4>
-                ${e.company ? `<p class="resume-entry-org">${esc(e.company)}${e.location ? `, ${esc(e.location)}` : ""}</p>` : ""}
+                <h4 class="resume-entry-title">${esc(e.role)}${e.company ? `<span class="resume-print-only">, ${esc(e.company)}</span>` : ""}</h4>
+                ${e.company ? `<p class="resume-entry-org"><span class="resume-screen-only">${esc(e.company)}${e.location ? ", " : ""}</span>${e.location ? esc(e.location) : ""}</p>` : e.location ? `<p class="resume-entry-org">${esc(e.location)}</p>` : ""}
                 <p class="resume-entry-date">${dates(e.start, e.end)}</p>
               </div>
               ${e.bullets.length ? `<ul class="resume-bullets">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
@@ -250,12 +254,12 @@
       : "";
 
     const projects = r.projects.length
-      ? `<ul class="resume-entries" role="list">${r.projects
+      ? `<ul class="resume-entries resume-entries-projects" role="list">${r.projects
           .map(
             (p) => `<li class="resume-entry">
               <div class="resume-entry-head">
-                <h4 class="resume-entry-title">${esc(p.title)}${p.role ? `, ${esc(p.role)}` : ""}</h4>
-                ${p.tech ? `<p class="resume-entry-org">${esc(p.tech)}</p>` : ""}
+                <h4 class="resume-entry-title">${esc(p.title)}${p.role ? `, ${esc(p.role)}` : ""}${p.tech ? `<span class="resume-print-only"> | ${esc(p.tech)}</span>` : ""}</h4>
+                ${p.tech ? `<p class="resume-entry-org resume-screen-only">${esc(p.tech)}</p>` : ""}
                 ${p.link ? `<p class="resume-entry-link"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(displayUrl(p.link))}</a></p>` : ""}
               </div>
               ${p.description ? `<p class="resume-entry-text">${esc(p.description)}</p>` : ""}
@@ -271,15 +275,15 @@
       : "";
 
     const education = r.education.length
-      ? `<ul class="resume-entries" role="list">${r.education
+      ? `<ul class="resume-entries resume-entries-education" role="list">${r.education
           .map(
             (e) => `<li class="resume-entry">
               <div class="resume-entry-head">
                 <h4 class="resume-entry-title">${esc(e.degree)}</h4>
-                ${e.institution ? `<p class="resume-entry-org">${esc(e.institution)}${e.location ? `, ${esc(e.location)}` : ""}</p>` : ""}
+                ${e.institution ? `<p class="resume-entry-org resume-entry-inst">${esc(e.institution)}${e.location ? `, ${esc(e.location)}` : ""}</p>` : ""}
                 <p class="resume-entry-date">${dates(e.start, e.end)}</p>
               </div>
-              ${e.coursework ? `<p class="resume-entry-text"><span class="resume-label">Coursework:</span> ${esc(e.coursework)}</p>` : ""}
+              ${e.coursework ? `<p class="resume-entry-text resume-entry-score"><span class="resume-label">Coursework:</span> ${esc(e.coursework)}</p>` : ""}
               ${e.description ? `<p class="resume-entry-text">${esc(e.description)}</p>` : ""}
               ${e.highlights.length ? `<ul class="resume-bullets">${e.highlights.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
             </li>`
@@ -340,8 +344,18 @@
     document.body.style.paddingRight = "";
   }
 
+  function loadPrintFont() {
+    if (document.getElementById("resume-print-font")) return;
+    const link = document.createElement("link");
+    link.id = "resume-print-font";
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+    document.head.appendChild(link);
+  }
+
   function open(trigger) {
     if (dialog.open) return;
+    loadPrintFont();
     opener = trigger || document.activeElement;
     paint();
     lockScroll();

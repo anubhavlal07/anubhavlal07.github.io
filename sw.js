@@ -10,7 +10,7 @@
  *
  * Bump CACHE when shell assets change so old caches are purged on activate.
  */
-const CACHE = "anubhav-portfolio-v13";
+const CACHE = "anubhav-portfolio-v14";
 
 const SHELL = [
   "./",

@@ -30,7 +30,7 @@ anubhavlal07.github.io/
 │   ├── css/
 │   │   ├── tokens.css               # Colour, type, spacing, motion tokens (light + dark)
 │   │   ├── base.css                 # Reset, typography, layout primitives, shared controls
-│   │   └── nav, hero, work, experience, skills, about, resume .css
+│   │   └── nav, hero, work, open-source, experience, skills, about, resume .css
 │   ├── img/                         # Avatar, favicon, project screenshots, skill logos
 │   ├── js/
 │   │   ├── supabaseClient.js        # Minimal Supabase REST client (global `supabase`)
@@ -41,6 +41,7 @@ anubhavlal07.github.io/
 │   │   ├── motion.js                # Cursor spotlight, tile glow, scroll reveal
 │   │   ├── background.js            # Interactive dot-field canvas (cursor glow, click ripples)
 │   │   ├── work.js                  # Selected work bento and project flow diagrams
+│   │   ├── open-source.js           # Merged pull requests in other projects
 │   │   ├── experience.js            # Experience list
 │   │   ├── skills.js                # Stack groups
 │   │   ├── about.js                 # About, education and footer
@@ -52,6 +53,7 @@ anubhavlal07.github.io/
 ├── docs/DESIGN.md                   # Design tokens, rules and the content data contract
 ├── projects/<slug>/index.html       # Generated static page per visible project
 ├── scripts/snapshot.mjs             # Writes assets/json from Supabase (no dependencies)
+├── scripts/open-source.mjs          # Writes assets/json/open-source.json from GitHub
 ├── scripts/build-pages.mjs          # Writes projects/ and sitemap.xml from assets/json
 ├── index.html                       # Single-page entry point
 ├── sitemap.xml                      # Generated: home plus every project page
@@ -80,6 +82,20 @@ featured state and ordering follow `is_visible`, `is_featured` and `display_orde
 `.github/workflows/snapshot.yml` runs it every night (and on demand from the Actions tab),
 then runs `scripts/build-pages.mjs`, committing `assets/json`, `projects/` and `sitemap.xml` only
 when something changed. To refresh by hand: `node scripts/snapshot.mjs && node scripts/build-pages.mjs`.
+
+## Open Source Section
+
+The home page lists the six most-starred public repositories, other than my own, that have a merged
+pull request of mine. `scripts/open-source.mjs` (Node 22, no dependencies) searches GitHub's GraphQL
+API, 100 results per page, and writes `assets/json/open-source.json`; the nightly snapshot workflow
+runs it with its own `GITHUB_TOKEN` and commits the file when it changes. Visitors' browsers only read
+that JSON and never call GitHub.
+
+One pull request is shown per repository: features and fixes come first, then anything else, then
+docs, chore, test and refactor changes, newest first within each group. Titles lose a leading
+`fix(scope):`-style prefix and gain a capital letter. If GitHub cannot be reached, the script logs a
+warning and keeps the previous file. To refresh by hand:
+`GITHUB_TOKEN=$(gh auth token) node scripts/open-source.mjs`.
 
 ## Project Pages
 
@@ -150,7 +166,7 @@ The tracker sends the full `page_url`, query string included, so nothing extra i
 - **Section views**: each `main section[id]` and `footer#contact` counts once per page load when it is
   at least 40% visible, or fills at least half the viewport, for one second. Each one calls
   `rpc/record_section_view` with `{ p_session_id, p_section }`. Home page ids are `home`,
-  `experience`, `work`, `skills`, `about` and `contact`; project pages use `project`, `flow`, `more`
+  `experience`, `work`, `open-source`, `skills`, `about` and `contact`; project pages use `project`, `flow`, `more`
   and `contact`.
 - **Link clicks** to `link_clicks`, with `click_kind` and `project_slug` when the page knows them:
   the nav Resume link is `resume_open`, the dialog's "View PDF" is `resume_download`, links

@@ -6,7 +6,7 @@
  *
  * Bump CACHE when shell assets change so old caches are purged on activate.
  */
-const CACHE = "anubhav-portfolio-v18";
+const CACHE = "anubhav-portfolio-v19";
 
 const SHELL = [
   "./",
@@ -18,6 +18,7 @@ const SHELL = [
   "assets/css/hero.css",
   "assets/css/work.css",
   "assets/css/experience.css",
+  "assets/css/open-source.css",
   "assets/css/skills.css",
   "assets/css/about.css",
   "assets/css/resume.css",
@@ -29,6 +30,7 @@ const SHELL = [
   "assets/js/motion.js",
   "assets/js/background.js",
   "assets/js/work.js",
+  "assets/js/open-source.js",
   "assets/js/experience.js",
   "assets/js/skills.js",
   "assets/js/about.js",
@@ -45,6 +47,7 @@ const SHELL = [
   "assets/json/projects.json",
   "assets/json/achievements.json",
   "assets/json/resume.json",
+  "assets/json/open-source.json",
   "assets/img/favicon.png",
   "assets/img/avatar.png"
 ];

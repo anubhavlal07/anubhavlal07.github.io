@@ -248,12 +248,12 @@ function page(project) {
 
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=18" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=18" />
-  <link rel="stylesheet" href="/assets/css/nav.css?v=18" />
-  <link rel="stylesheet" href="/assets/css/work.css?v=18" />
-  <link rel="stylesheet" href="/assets/css/about.css?v=18" />
-  <link rel="stylesheet" href="/assets/css/resume.css?v=18" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/work.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/about.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/resume.css?v=19" />
 
   <script type="application/ld+json">
     ${jsonLd(project, url, description, row)}
@@ -319,15 +319,15 @@ function page(project) {
     <article class="resume-dialog-inner" id="resume-dialog-body"></article>
   </dialog>
 
-  <script src="/assets/js/supabaseClient.js?v=18" defer></script>
-  <script src="/assets/js/icons.js?v=18" defer></script>
-  <script src="/assets/js/data.js?v=18" defer></script>
-  <script src="/assets/js/nav.js?v=18" defer></script>
-  <script src="/assets/js/motion.js?v=18" defer></script>
-  <script src="/assets/js/background.js?v=18" defer></script>
-  <script src="/assets/js/resume.js?v=18" defer></script>
-  <script src="/assets/js/disableInput.js?v=18" defer></script>
-  <script src="/assets/js/analytics.js?v=18" defer></script>
+  <script src="/assets/js/supabaseClient.js?v=19" defer></script>
+  <script src="/assets/js/icons.js?v=19" defer></script>
+  <script src="/assets/js/data.js?v=19" defer></script>
+  <script src="/assets/js/nav.js?v=19" defer></script>
+  <script src="/assets/js/motion.js?v=19" defer></script>
+  <script src="/assets/js/background.js?v=19" defer></script>
+  <script src="/assets/js/resume.js?v=19" defer></script>
+  <script src="/assets/js/disableInput.js?v=19" defer></script>
+  <script src="/assets/js/analytics.js?v=19" defer></script>
 </body>
 
 </html>

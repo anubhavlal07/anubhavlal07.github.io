@@ -92,4 +92,5 @@
 
   scan();
   document.addEventListener("site:content", () => requestAnimationFrame(scan));
+  document.addEventListener("site:reveal", () => requestAnimationFrame(scan));
 })();

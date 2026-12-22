@@ -61,8 +61,8 @@ anubhavlal07.github.io/
 
 ## How Content Loads
 
-`assets/js/data.js` requests the seven public tables (`profile`, `social_links`, `skills`,
-`skill_items`, `experience`, `projects`, `resume`) from Supabase, and at the same time reads the
+`assets/js/data.js` requests the public tables (`profile`, `social_links`, `skills`,
+`skill_items`, `experience`, `education`, `projects`, `achievements`, `resume`) from Supabase, and at the same time reads the
 matching `assets/json/*.json` snapshots:
 
 1. The snapshot renders first, so the page is never empty.
@@ -73,9 +73,6 @@ Everything visible on the page is editable from the dashboard, including the her
 (`profile.tagline`, falling back to your name), the focus chips (`profile.works_on`) and each
 project's flow diagram (`projects.flow`, falling back to the tech list in `subtitle`). Visibility,
 featured state and ordering follow `is_visible`, `is_featured` and `display_order`.
-
-The one exception is Achievements (About section and resume dialog), which lives in the
-`ACHIEVEMENTS` list in `assets/js/data.js`.
 
 ### Keeping the fallback fresh
 
@@ -177,6 +174,6 @@ Local visits are recorded by `analytics.js` like any other visit.
 ## Deployment
 
 Hosted on **GitHub Pages** at the custom domain in `CNAME`. There is no build step: pushing to
-`main` publishes the site. When shell files change, bump `CACHE` in `sw.js` so returning visitors
-get the new version. After editing projects in the dashboard, run `node scripts/build-pages.mjs`
+`main` publishes the site. When shell files change, bump `CACHE` in `sw.js` and the `?v=` number on the stylesheet and script links in
+`index.html` and `scripts/build-pages.mjs`, so returning visitors get the new version. After editing projects in the dashboard, run `node scripts/build-pages.mjs`
 (or wait for the nightly workflow) so the project pages and sitemap follow.

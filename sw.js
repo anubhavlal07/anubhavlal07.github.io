@@ -1,16 +1,12 @@
 /**
  * Service worker for the portfolio PWA.
  *
- * Strategy: network-first for page navigations and content JSON so edits
- * published from the dashboard show up immediately, stale-while-revalidate for
- * the rest of the same-origin static shell. Cross-origin requests
- * (Supabase reads/writes, analytics, Google Fonts, IP/geo APIs)
- * are left untouched so they always hit the network. Non-GET requests
- * (analytics POSTs, Supabase heartbeats) are ignored entirely.
+ * Strategy: network-first with revalidation for same-origin files, cache as
+ * the offline fallback. Cross-origin requests are left untouched.
  *
  * Bump CACHE when shell assets change so old caches are purged on activate.
  */
-const CACHE = "anubhav-portfolio-v15";
+const CACHE = "anubhav-portfolio-v16";
 
 const SHELL = [
   "./",
@@ -47,6 +43,7 @@ const SHELL = [
   "assets/json/experience.json",
   "assets/json/education.json",
   "assets/json/projects.json",
+  "assets/json/achievements.json",
   "assets/json/resume.json",
   "assets/img/favicon.png",
   "assets/img/avatar.png"
@@ -79,36 +76,22 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // let cross-origin hit network
 
-  const fresh = req.mode === "navigate" || url.pathname.endsWith(".json");
-
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      const network = fetch(req).then((res) => {
+      try {
+        const res = await fetch(req, { cache: "no-cache" });
         if (res && res.status === 200 && res.type === "basic") cache.put(req, res.clone());
         return res;
-      });
-
-      if (fresh) {
-        try {
-          return await network;
-        } catch (err) {
-          const cached = await cache.match(req);
-          if (cached) return cached;
-          if (req.mode === "navigate") {
-            const shell = await cache.match("index.html");
-            if (shell) return shell;
-          }
-          throw err;
+      } catch (err) {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        if (req.mode === "navigate") {
+          const shell = await cache.match("index.html");
+          if (shell) return shell;
         }
+        throw err;
       }
-
-      const cached = await cache.match(req);
-      if (cached) {
-        event.waitUntil(network.catch(() => {}));
-        return cached;
-      }
-      return network;
     })()
   );
 });

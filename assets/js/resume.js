@@ -170,7 +170,9 @@
       location: clean(row.location) || clean(data && data.contact && data.contact.location),
       linkedin: social(socials, /linkedin/i),
       github: social(socials, /github/i),
-      achievements: (data && data.achievements) || [],
+      achievements: (Array.isArray(row.achievements) ? row.achievements : [])
+        .map((entry) => ({ text: clean(entry.description), link: safeUrl(entry.link), linkText: clean(entry.linkText) || "Read more" }))
+        .filter((entry) => entry.text),
       download: safeUrl(row.resume_download_link) || safeUrl(data && data.contact && data.contact.resumeLink),
       summary,
       experience: newestFirst(Array.isArray(row.experience) ? row.experience : []).map((entry) => ({

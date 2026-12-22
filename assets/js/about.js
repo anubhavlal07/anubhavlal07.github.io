@@ -81,7 +81,7 @@
       <ul class="edu-list" role="list">${rows
         .map(
           (row) => `<li class="edu">
-            <p class="edu-description">${esc(row.text)}${row.link ? ` <a class="achievement-link" href="${esc(row.link)}" target="_blank" rel="noopener noreferrer">${esc(row.linkText)}</a>` : ""}</p>
+            <p class="edu-description">${esc(row.text)}${safeUrl(row.link) ? ` <a class="achievement-link" href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener noreferrer">${esc(row.linkText)}</a>` : ""}</p>
           </li>`
         )
         .join("")}</ul>`

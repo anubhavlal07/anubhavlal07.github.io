@@ -1,17 +1,7 @@
 (() => {
-  const TABLES = ["profile", "social_links", "skills", "skill_items", "experience", "education", "projects", "resume"];
+  const TABLES = ["profile", "social_links", "skills", "skill_items", "experience", "education", "projects", "achievements", "resume"];
   const LEVELS = { beginner: 1, intermediate: 2, skillful: 3, advanced: 3, expert: 3 };
   const JSON_BASE = new URL("../json/", (document.currentScript && document.currentScript.src) || location.href);
-  const ACHIEVEMENTS = [
-    {
-      text: "Published Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences.",
-      link: "https://www.researchgate.net/publication/390611112_Face_Recognition_System_for_Real-time_Attendance_Monitoring_using_Open_CV",
-      linkText: "Read paper",
-    },
-    {
-      text: "Won 2nd place among 100+ participants in a cybersecurity hackathon by finding SQL injection and XSS flaws in target web apps, which led to the Supraja Technologies internship.",
-    },
-  ];
   const listeners = [];
   let current = null;
 
@@ -133,13 +123,18 @@
           highlights: list(row.highlights),
         }));
 
+    const achievements = visible(raw.achievements || [])
+      .sort(byOrder)
+      .map((row) => ({ text: text(row.description), link: text(row.link), linkText: text(row.link_text) || "Read more" }))
+      .filter((row) => row.text);
+
     const contact = {
       email: text(resumeRow.email),
       location: text(resumeRow.location),
       resumeLink: text(resumeRow.resume_download_link),
     };
 
-    return { profile, socials, skills, experience, projects, education, achievements: ACHIEVEMENTS, contact, resume: resumeRow };
+    return { profile, socials, skills, experience, projects, education, achievements, contact, resume: resumeRow };
   }
 
   async function live(table) {

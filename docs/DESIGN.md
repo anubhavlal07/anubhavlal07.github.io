@@ -41,6 +41,7 @@ content.skills      [{ title, icon, items: [{ name, level, rank 1-3, image }] }]
 content.experience  [{ role, company, start, end, current, highlights[] }]   dashboard order
 content.projects    [{ title, slug, subtitle, tech[], description, image, link, linkText, featured, flow }]
 content.education   [{ degree, institution, start, end, detail }]
+content.achievements [{ text, link, linkText }]
 content.contact     { email, location, resumeLink }
 content.resume      raw resume row (JSONB sections)
 ```

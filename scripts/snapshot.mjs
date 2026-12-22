@@ -15,6 +15,7 @@ const tables = {
   experience: "&order=display_order.asc",
   education: "&order=display_order.asc",
   projects: "&order=is_featured.desc,display_order.asc",
+  achievements: "&order=display_order.asc",
   resume: "",
 };
 
@@ -28,7 +29,7 @@ for (const [table, order] of Object.entries(tables)) {
   });
   if (!response.ok) throw new Error(`${table}: ${response.status} ${await response.text()}`);
   const rows = await response.json();
-  if (!Array.isArray(rows) || rows.length === 0) throw new Error(`${table}: no rows returned`);
+  if (!Array.isArray(rows) || (rows.length === 0 && table !== "achievements")) throw new Error(`${table}: no rows returned`);
   const file = join(outDir, `${table}.json`);
   const next = JSON.stringify(rows, null, 2) + "\n";
   const previous = await readFile(file, "utf8").catch(() => "");

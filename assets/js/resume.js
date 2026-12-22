@@ -8,6 +8,8 @@
     '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   const icon = (name) => (name === "phone" ? PHONE : window.Site && Site.icon ? Site.icon(name) : "");
 
+  const PORTFOLIO = "https://portfolio.anubhavlal.dev/";
+
   const MOJIBAKE = [
     ["â€¢", "•"],
     ["â€”", "—"],
@@ -37,8 +39,8 @@
     database: "Databases",
     db: "Databases",
     cloud: "Cloud",
-    devops: "DevOps & Tools",
-    tools: "DevOps & Tools",
+    devops: "Cloud & DevOps",
+    tools: "Cloud & DevOps",
   };
   const CATEGORY_MERGE = { devops: "tools", language: "languages", database: "databases", db: "databases", llm: "ai" };
   const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -168,10 +170,7 @@
       location: clean(row.location) || clean(data && data.contact && data.contact.location),
       linkedin: social(socials, /linkedin/i),
       github: social(socials, /github/i),
-      others: (socials || [])
-        .filter((row) => !/linkedin|github/i.test(`${row.name || ""} ${row.icon || ""}`))
-        .map((row) => ({ label: clean(row.name) || displayUrl(safeUrl(row.url)), url: safeUrl(row.url) }))
-        .filter((row) => row.url && !/^mailto:|^tel:/i.test(row.url)),
+      achievements: (data && data.achievements) || [],
       download: safeUrl(row.resume_download_link) || safeUrl(data && data.contact && data.contact.resumeLink),
       summary,
       experience: newestFirst(Array.isArray(row.experience) ? row.experience : []).map((entry) => ({
@@ -209,7 +208,7 @@
   }
 
   function contactItem(href, iconName, label, external) {
-    const attrs = external ? ` target="_blank" rel="noopener" data-print="${esc(href.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}"` : "";
+    const attrs = external ? ` target="_blank" rel="noopener" data-print="${esc(displayUrl(href))}"` : "";
     const inner = `${icon(iconName)}<span>${esc(label)}</span>`;
     if (!href) return `<li class="resume-contact-item">${inner}</li>`;
     return `<li><a class="resume-contact-item" href="${esc(href)}"${attrs}>${inner}</a></li>`;
@@ -228,7 +227,7 @@
       r.location && contactItem("", "pin", r.location),
       r.linkedin && contactItem(r.linkedin, "linkedin", "LinkedIn", true),
       r.github && contactItem(r.github, "github", "GitHub", true),
-    ].filter(Boolean).join("") + r.others.map((row) => `<li class="resume-print-only">${contactItem(row.url, "link", row.label, true).replace(/^<li>|<\/li>$/g, "")}</li>`).join("");
+    ].filter(Boolean).join("") + `<li class="resume-print-only">${contactItem(PORTFOLIO, "link", "Portfolio", true).replace(/^<li>|<\/li>$/g, "")}</li>`;
 
     const actions = `<div class="resume-actions">${
       r.download
@@ -280,14 +279,19 @@
             (e) => `<li class="resume-entry">
               <div class="resume-entry-head">
                 <h4 class="resume-entry-title">${esc(e.degree)}</h4>
-                ${e.institution ? `<p class="resume-entry-org resume-entry-inst">${esc(e.institution)}${e.location ? `, ${esc(e.location)}` : ""}</p>` : ""}
+                ${e.institution ? `<p class="resume-entry-org resume-entry-inst">${esc(e.institution)}${e.location ? `, ${esc(e.location)}` : ""}${e.description ? ` | ${esc(e.description)}` : ""}</p>` : ""}
                 <p class="resume-entry-date">${dates(e.start, e.end)}</p>
               </div>
               ${e.coursework ? `<p class="resume-entry-text resume-entry-score"><span class="resume-label">Coursework:</span> ${esc(e.coursework)}</p>` : ""}
-              ${e.description ? `<p class="resume-entry-text">${esc(e.description)}</p>` : ""}
               ${e.highlights.length ? `<ul class="resume-bullets">${e.highlights.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
             </li>`
           )
+          .join("")}</ul>`
+      : "";
+
+    const achievements = r.achievements.length
+      ? `<ul class="resume-bullets">${r.achievements
+          .map((a) => `<li>${esc(a.text)}${a.link ? ` <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.linkText)}</a>` : ""}</li>`)
           .join("")}</ul>`
       : "";
 
@@ -303,7 +307,8 @@
       ${section("experience", "Experience", experience)}
       ${section("projects", "Projects", projects)}
       ${section("skills", "Skills", skills)}
-      ${section("education", "Education", education)}`;
+      ${section("education", "Education", education)}
+      ${section("achievements", "Achievements", achievements)}`;
   }
 
   function renderSkeleton() {

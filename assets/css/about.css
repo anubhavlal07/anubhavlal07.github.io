@@ -76,6 +76,23 @@
   text-decoration-color: currentColor;
 }
 
+.about-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.about-education[hidden] {
+  display: none;
+}
+
+.achievement-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .about-education {
   align-self: start;
   padding: var(--space-5);

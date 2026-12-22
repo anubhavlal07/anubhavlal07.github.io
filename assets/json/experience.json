@@ -2,38 +2,40 @@
   {
     "id": "d0a4789c-1d54-4061-bf0b-b6f49233a1b5",
     "role": "Python Developer",
-    "company": "Altezzasys Systems Pvt. Ltd",
+    "company": "Altezzasys Systems Pvt. Ltd.",
     "start_date": "Oct 2026",
     "end_date": "Present",
     "highlights": [
-      "Built an enterprise RAG pipeline over 120K documents with async ingestion and hybrid pgvector + BM25 search using RRF.",
-      "Added cross-encoder reranking and refusal thresholds, lifting groundedness from 71% to 92% and Hit@5 to 0.89.threshold-based refusals",
-      "Built a model gateway with tiered routing, semantic caching, tenant quotas and token metering, cutting LLM cost 35% and p95 latency from 4.8s to 2.1s.",
-      "Built an LLM evaluation system with 600+ golden tests that gates every CI/CD release and blocked 14 regressions.",
-      "Own MLOps for 5 AI services (Docker, GitHub Actions, LangSmith, dashboards and alerts), keeping uptime at 99.9%."
+      "Built an enterprise RAG pipeline over 120K documents with async ingestion and hybrid pgvector + BM25 search merged with Reciprocal Rank Fusion.",
+      "Added cross-encoder reranking and threshold-based refusals, raising groundedness from 71% to 92% and Hit@5 to 0.89.",
+      "Built an LLM gateway with tiered model routing, semantic caching, tenant quotas and token metering, cutting LLM cost by 35% and p95 latency from 4.8s to 2.1s.",
+      "Built an LLM evaluation suite of 600+ golden test cases that gates every CI/CD release in GitHub Actions.",
+      "Set up monitoring for 5 AI services with Docker, LangSmith tracing, dashboards and alerts."
     ],
     "display_order": 0,
     "is_visible": true,
     "created_at": "2026-10-31T12:20:16.723859+00:00",
-    "updated_at": "2026-12-21T16:18:11.827478+00:00",
+    "updated_at": "2026-12-22T15:15:42.764406+00:00",
     "include_in_resume": true
   },
   {
     "id": "4b4f147a-9e3d-4114-9446-b7c8fb5d1e58",
     "role": "System Analyst",
-    "company": "Mani India Technologies Pvt. Ltd",
+    "company": "Mani India Technologies Pvt. Ltd.",
     "start_date": "Jul 2025",
-    "end_date": "Sept 2026",
+    "end_date": "Sep 2026",
     "highlights": [
-      "Engineered a production Generative AI platform in Python and FastAPI using async REST APIs, SSE streaming, and microservices, orchestrating LangGraph Member and Provider agents for autonomous service discovery and booking workflows.",
-      "Developed 15+ custom agent tools letting GPT-4 agents call deterministic backend actions such as geospatial provider search, booking management, PostgreSQL queries, and multi-step API workflows, backed by typed Pydantic contracts and OpenAPI documentation.",
-      "Adopted AI-assisted development workflows to accelerate Python development, repository analysis, debugging, refactoring, test creation, and code review; built Model Context Protocol (MCP) tool and context integrations to extend those workflows.",
-      "Built context-injection and prompt-engineering logic personalizing LLM prompts by location, role, and session state, improving relevance and routing accuracy across the agent graph; containerized services with Docker and shipped through CI/CD."
+      "Built Etown, a production Generative AI multi-agent platform in Python, FastAPI and LangGraph that automates service discovery and booking for 500+ daily users.",
+      "Orchestrated LangGraph Member and Provider agents over async REST APIs, SSE streaming and microservices, with typed Pydantic contracts and OpenAPI documentation.",
+      "Developed 15+ custom agent tools for geospatial provider search, booking management, PostgreSQL queries and multi-step API workflows, reaching 95% tool-call accuracy.",
+      "Built context injection and prompt engineering logic that personalizes LLM prompts by user location, role and session state, improving relevance and routing across the agent graph.",
+      "Moved LLM and tool calls to asynchronous pipelines, cutting end-to-end latency by 30%.",
+      "Integrated Model Context Protocol (MCP) tools into agent workflows and shipped services with Docker and CI/CD."
     ],
     "display_order": 1,
     "is_visible": true,
     "created_at": "2026-01-25T13:10:11.88226+00:00",
-    "updated_at": "2026-11-04T18:09:00.440678+00:00",
+    "updated_at": "2026-12-22T15:15:42.764406+00:00",
     "include_in_resume": true
   },
   {
@@ -43,15 +45,15 @@
     "start_date": "Jan 2025",
     "end_date": "Jun 2025",
     "highlights": [
-      "Built and optimized Django backend hiring platform serving 150 concurrent users, improving page load speed by 50% through SQL query optimization, session management, and database tuning.",
-      "Integrated a resume parser automating screening of 250+ resumes/month at 92% field-extraction accuracy, reducing manual HR verification time.",
-      "Designed a dual-agent Generative AI interview bot using Groq, LangChain, PostgreSQL, and Pinecone, achieving sub-200ms context retrieval through hybrid storage and vector search.",
-      "Deployed an automated attendance module for 150 employees, reducing data-entry errors by 80%."
+      "Built and optimized a Django backend for a hiring platform serving 150 concurrent users, improving page load speed by 50% through SQL query optimization, session management and database tuning.",
+      "Integrated a resume parser that screens 250+ resumes per month at 92% field extraction accuracy, reducing manual HR verification time.",
+      "Designed a dual-agent Generative AI interview bot using Groq, LangChain, PostgreSQL and Pinecone, achieving sub-200ms context retrieval through hybrid storage and vector search.",
+      "Deployed an automated attendance module for 150 employees, reducing data entry errors by 80%."
     ],
     "display_order": 2,
     "is_visible": true,
     "created_at": "2026-01-25T13:10:11.673035+00:00",
-    "updated_at": "2026-10-31T12:20:28.756545+00:00",
+    "updated_at": "2026-12-22T15:12:01.667391+00:00",
     "include_in_resume": true
   },
   {
@@ -61,15 +63,15 @@
     "start_date": "Dec 2023",
     "end_date": "Dec 2024",
     "highlights": [
-      "Built Python and FastAPI internal tooling and REST endpoints that automated recurring security assessment workflows, replacing manual checks and cutting report turnaround time.",
-      "Developed Python automation scripts for vulnerability scanning, log parsing, and evidence collection, consolidating output from multiple tools into a single structured reporting pipeline.",
-      "Performed vulnerability assessment and penetration testing across web applications, documenting OWASP Top 10 findings with reproducible steps and remediation guidance for development teams.",
-      "Applied secure coding practices such as input validation, authentication and authorization checks, and dependency review, which now carry into API design and LLM application work."
+      "Built Python and FastAPI internal tools and REST endpoints that automated recurring security assessment workflows and cut report turnaround time.",
+      "Wrote Python scripts for vulnerability scanning, log parsing and evidence collection, combining output from multiple tools into one structured reporting pipeline.",
+      "Performed vulnerability assessment and penetration testing on web applications, documenting OWASP Top 10 findings with reproducible steps and remediation guidance.",
+      "Applied secure coding practices such as input validation, authentication and authorization checks, and dependency review, which now carry into API and LLM application work."
     ],
     "display_order": 3,
     "is_visible": true,
     "created_at": "2026-01-25T13:10:11.477892+00:00",
-    "updated_at": "2026-10-31T12:20:28.756545+00:00",
+    "updated_at": "2026-12-22T15:12:01.667391+00:00",
     "include_in_resume": true
   }
 ]

@@ -74,6 +74,9 @@ Everything visible on the page is editable from the dashboard, including the her
 project's flow diagram (`projects.flow`, falling back to the tech list in `subtitle`). Visibility,
 featured state and ordering follow `is_visible`, `is_featured` and `display_order`.
 
+The one exception is Achievements (About section and resume dialog), which lives in the
+`ACHIEVEMENTS` list in `assets/js/data.js`.
+
 ### Keeping the fallback fresh
 
 `scripts/snapshot.mjs` writes the snapshots using the public anon key, and

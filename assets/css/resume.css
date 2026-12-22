@@ -340,7 +340,7 @@ a.resume-contact-item:hover span {
 
   @page {
     size: A4;
-    margin: 14mm 15mm;
+    margin: 11mm 13mm;
   }
 
   html,
@@ -401,8 +401,8 @@ a.resume-contact-item:hover span {
     margin-right: -0.7pt;
     padding: 0;
     font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
-    font-size: 10pt;
-    line-height: 1.42;
+    font-size: 9.6pt;
+    line-height: 1.38;
     font-kerning: normal;
   }
 
@@ -506,7 +506,7 @@ a.resume-contact-item:hover span {
   }
 
   .resume-section-title {
-    margin: 1.35em 0 0.55em;
+    margin: 1.05em 0 0.45em;
     padding-bottom: 0.25em;
     border-bottom: 1px solid #1d1d1f40;
     font-size: 1.02em;
@@ -598,6 +598,10 @@ a.resume-contact-item:hover span {
     gap: 0.18em;
     margin: 0.3em 0 0;
     padding-left: 1.25em;
+  }
+
+  .resume-bullets li::marker {
+    content: "\2022\00a0\00a0";
   }
 
   .resume-skills {

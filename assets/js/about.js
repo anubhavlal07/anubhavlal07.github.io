@@ -5,6 +5,7 @@
   const body = document.getElementById("about-body");
   const education = document.getElementById("about-education");
   const footer = document.getElementById("footer-body");
+  const achievements = document.getElementById("about-achievements");
   let bioOpen = false;
 
   const line = (width, height = "1em") => `<span class="skeleton" style="width:${width};height:${height}"></span>`;
@@ -64,12 +65,27 @@
               ${when ? `<p class="edu-dates">${when}</p>` : ""}
             </div>
             ${row.institution ? `<p class="edu-school">${esc(row.institution)}${row.location ? `, ${esc(row.location)}` : ""}</p>` : ""}
-            ${row.detail ? `<p class="edu-detail">${esc(row.detail)}</p>` : ""}
             ${row.description ? `<p class="edu-description">${esc(row.description)}</p>` : ""}
+            ${row.detail ? `<p class="edu-detail">${esc(row.detail)}</p>` : ""}
             ${row.highlights && row.highlights.length ? `<ul class="edu-highlights" role="list">${row.highlights.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
           </li>`;
         })
         .join("")}</ol>`;
+  }
+
+  function renderAchievements(rows) {
+    if (!achievements) return;
+    achievements.hidden = !rows.length;
+    achievements.innerHTML = rows.length
+      ? `<h3 class="edu-title">Achievements</h3>
+      <ul class="edu-list" role="list">${rows
+        .map(
+          (row) => `<li class="edu">
+            <p class="edu-description">${esc(row.text)}${row.link ? ` <a class="achievement-link" href="${esc(row.link)}" target="_blank" rel="noopener noreferrer">${esc(row.linkText)}</a>` : ""}</p>
+          </li>`
+        )
+        .join("")}</ul>`
+      : "";
   }
 
   function safeUrl(value) {
@@ -114,6 +130,7 @@
   Site.onContent((content) => {
     renderBody(content.profile || {});
     renderEducation(content.education || []);
+    renderAchievements(content.achievements || []);
     renderFooter(content);
   });
 })();

@@ -2,7 +2,7 @@
   {
     "id": "c349c6e4-bdd1-491f-ac1b-449cd7f69a06",
     "name": "Anubhav Lal",
-    "title": "Python Developer & AI Engineer",
+    "title": "AI Engineer",
     "summary": [
       "I am a Python Developer and AI Engineer with 3 years of experience building production FastAPI and Django services, REST APIs and microservices.",
       "At Altezzasys Systems, I built an enterprise RAG pipeline over 120K documents that raised answer groundedness from 71% to 92%. Before that, at Mani India Technologies, I built a LangGraph multi-agent platform serving 500+ daily users.",
@@ -16,7 +16,7 @@
       "LLM Evaluation"
     ],
     "created_at": "2026-01-25T13:10:06.750118+00:00",
-    "updated_at": "2026-12-22T15:12:01.667391+00:00",
+    "updated_at": "2026-12-22T18:32:07.318369+00:00",
     "tagline": "I build AI agents that hold up in production."
   }
 ]

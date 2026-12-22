@@ -1,16 +1,5 @@
 [
   {
-    "id": "f81e91d8-325d-4873-a23b-bc82c778fd41",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
-    "name": "LangGraph",
-    "level": "Skillful",
-    "image_url": "https://cdn.simpleicons.org/langgraph",
-    "display_order": 0,
-    "created_at": "2026-09-28T12:14:58.134923+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
     "id": "52793543-63cd-4c66-b576-1d6f4784366b",
     "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000003",
     "name": "PostgreSQL",
@@ -18,28 +7,6 @@
     "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/postgresql.svg",
     "display_order": 0,
     "created_at": "2026-01-25T13:10:09.949952+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
-    "id": "a6a446f0-2336-4619-a4fa-fef364f07ff7",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "AWS",
-    "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/aws-color.svg",
-    "display_order": 0,
-    "created_at": "2026-12-22T15:12:01.667391+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
-    "id": "34d2e296-aa14-4bd0-9a57-fea15f726d58",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
-    "name": "FastAPI",
-    "level": "Skillful",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/fastapi-icon.svg",
-    "display_order": 0,
-    "created_at": "2026-01-25T13:10:10.86556+00:00",
     "is_visible": true,
     "include_in_resume": true
   },
@@ -55,13 +22,35 @@
     "include_in_resume": true
   },
   {
-    "id": "80078e28-61fe-4e21-bb08-0e981ad660b2",
+    "id": "34d2e296-aa14-4bd0-9a57-fea15f726d58",
     "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
-    "name": "Django",
-    "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
-    "display_order": 1,
+    "name": "FastAPI",
+    "level": "Skillful",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/fastapi-icon.svg",
+    "display_order": 0,
+    "created_at": "2026-01-25T13:10:10.86556+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "f81e91d8-325d-4873-a23b-bc82c778fd41",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
+    "name": "LangGraph",
+    "level": "Skillful",
+    "image_url": "https://cdn.simpleicons.org/langgraph",
+    "display_order": 0,
     "created_at": "2026-09-28T12:14:58.134923+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "a6a446f0-2336-4619-a4fa-fef364f07ff7",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "AWS",
+    "level": "Intermediate",
+    "image_url": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/aws-color.svg",
+    "display_order": 0,
+    "created_at": "2026-12-22T15:12:01.667391+00:00",
     "is_visible": true,
     "include_in_resume": true
   },
@@ -77,17 +66,6 @@
     "include_in_resume": true
   },
   {
-    "id": "a2c99790-6f36-496a-9f0f-404fb8e51df8",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "Docker",
-    "level": "Beginner",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/docker-icon.svg",
-    "display_order": 1,
-    "created_at": "2026-01-25T13:10:10.550054+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
     "id": "67c8af8a-761e-403c-b75c-b64878fed39d",
     "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
     "name": "LangChain",
@@ -99,13 +77,35 @@
     "include_in_resume": true
   },
   {
-    "id": "73057316-7206-4348-b5fe-9c404a98c3fa",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
-    "name": "RAG",
+    "id": "80078e28-61fe-4e21-bb08-0e981ad660b2",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
+    "name": "Django",
     "level": "Intermediate",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/rag.svg",
-    "display_order": 2,
-    "created_at": "2026-12-22T15:12:01.667391+00:00",
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+    "display_order": 1,
+    "created_at": "2026-09-28T12:14:58.134923+00:00",
+    "is_visible": false,
+    "include_in_resume": true
+  },
+  {
+    "id": "8be1a7a7-2af8-4b99-b557-c968a3ece9a8",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000003",
+    "name": "pgvector",
+    "level": "Intermediate",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/pgvector.svg",
+    "display_order": 1,
+    "created_at": "2026-12-22T18:48:26.953284+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "a2c99790-6f36-496a-9f0f-404fb8e51df8",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "Docker",
+    "level": "Beginner",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/docker-icon.svg",
+    "display_order": 1,
+    "created_at": "2026-01-25T13:10:10.550054+00:00",
     "is_visible": true,
     "include_in_resume": true
   },
@@ -132,17 +132,6 @@
     "include_in_resume": true
   },
   {
-    "id": "35806070-3fab-49ee-bdd3-bd8b98b24d73",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "Git",
-    "level": "Intermediate",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/git-icon.svg",
-    "display_order": 2,
-    "created_at": "2026-01-25T13:10:10.355934+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
     "id": "932d6023-2159-407d-a5a6-b94cf1d25f02",
     "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
     "name": "Pydantic",
@@ -154,11 +143,33 @@
     "include_in_resume": true
   },
   {
-    "id": "ac902223-684b-4096-bc07-efeb1fa36ed2",
-    "skill_category_id": "9c56bb7f-53c6-4b17-8b6c-b4ba1799338f",
-    "name": "JavaScript",
+    "id": "73057316-7206-4348-b5fe-9c404a98c3fa",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
+    "name": "RAG",
     "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/rag.svg",
+    "display_order": 2,
+    "created_at": "2026-12-22T15:12:01.667391+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "35806070-3fab-49ee-bdd3-bd8b98b24d73",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "Git",
+    "level": "Intermediate",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/git-icon.svg",
+    "display_order": 2,
+    "created_at": "2026-01-25T13:10:10.355934+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "937c8fc6-8d25-46e3-ac5a-2be702afa0cd",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
+    "name": "SQLAlchemy",
+    "level": "Intermediate",
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlalchemy/sqlalchemy-original.svg",
     "display_order": 3,
     "created_at": "2026-09-28T12:14:58.134923+00:00",
     "is_visible": true,
@@ -176,11 +187,11 @@
     "include_in_resume": true
   },
   {
-    "id": "937c8fc6-8d25-46e3-ac5a-2be702afa0cd",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000001",
-    "name": "SQLAlchemy",
+    "id": "287f9a33-e55f-40da-a8e6-f76ec40d97d8",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "GitHub Actions",
     "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlalchemy/sqlalchemy-original.svg",
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg",
     "display_order": 3,
     "created_at": "2026-09-28T12:14:58.134923+00:00",
     "is_visible": true,
@@ -198,56 +209,12 @@
     "include_in_resume": true
   },
   {
-    "id": "287f9a33-e55f-40da-a8e6-f76ec40d97d8",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "GitHub Actions",
-    "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg",
-    "display_order": 3,
-    "created_at": "2026-09-28T12:14:58.134923+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
-    "id": "5ffde901-fdc6-4c2a-a2d9-66b9ae42967e",
+    "id": "ac902223-684b-4096-bc07-efeb1fa36ed2",
     "skill_category_id": "9c56bb7f-53c6-4b17-8b6c-b4ba1799338f",
-    "name": "C",
-    "level": "Skillful",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/c.svg",
-    "display_order": 4,
-    "created_at": "2026-01-25T13:10:09.145896+00:00",
-    "is_visible": false,
-    "include_in_resume": false
-  },
-  {
-    "id": "b7894be1-0848-4cad-bc88-09cf13de6a13",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "Pandas",
+    "name": "JavaScript",
     "level": "Intermediate",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/pandas-icon.svg",
-    "display_order": 4,
-    "created_at": "2026-01-25T13:10:11.066012+00:00",
-    "is_visible": false,
-    "include_in_resume": true
-  },
-  {
-    "id": "c0436537-31cb-4659-9657-72050e3538eb",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
-    "name": "Tool Calling",
-    "level": "Intermediate",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/tool-calling.svg",
-    "display_order": 4,
-    "created_at": "2026-12-22T15:12:01.667391+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
-    "id": "5770a07e-0913-4545-8869-4bd4d9879dd5",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000003",
-    "name": "Supabase",
-    "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg",
-    "display_order": 4,
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    "display_order": 3,
     "created_at": "2026-09-28T12:14:58.134923+00:00",
     "is_visible": true,
     "include_in_resume": true
@@ -264,6 +231,39 @@
     "include_in_resume": true
   },
   {
+    "id": "5ffde901-fdc6-4c2a-a2d9-66b9ae42967e",
+    "skill_category_id": "9c56bb7f-53c6-4b17-8b6c-b4ba1799338f",
+    "name": "C",
+    "level": "Skillful",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/c.svg",
+    "display_order": 4,
+    "created_at": "2026-01-25T13:10:09.145896+00:00",
+    "is_visible": false,
+    "include_in_resume": false
+  },
+  {
+    "id": "5770a07e-0913-4545-8869-4bd4d9879dd5",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000003",
+    "name": "Supabase",
+    "level": "Intermediate",
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg",
+    "display_order": 4,
+    "created_at": "2026-09-28T12:14:58.134923+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "b7894be1-0848-4cad-bc88-09cf13de6a13",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "Pandas",
+    "level": "Intermediate",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/pandas-icon.svg",
+    "display_order": 4,
+    "created_at": "2026-01-25T13:10:11.066012+00:00",
+    "is_visible": false,
+    "include_in_resume": true
+  },
+  {
     "id": "11078968-e573-41a9-9996-51e1dfaf9cdc",
     "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
     "name": "CI/CD",
@@ -275,13 +275,24 @@
     "include_in_resume": true
   },
   {
-    "id": "b8e8e879-f026-42c4-9b72-45c167a4dd1c",
-    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "Postman",
-    "level": "Beginner",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/postman-icon.svg",
+    "id": "c0436537-31cb-4659-9657-72050e3538eb",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
+    "name": "Tool Calling",
+    "level": "Intermediate",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/tool-calling.svg",
+    "display_order": 4,
+    "created_at": "2026-12-22T15:12:01.667391+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "90553240-72b1-46ce-b4d1-04faa0f56cc0",
+    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
+    "name": "Prompt Engineering",
+    "level": "Intermediate",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/prompt-engineering.svg",
     "display_order": 5,
-    "created_at": "2026-01-25T13:10:11.266128+00:00",
+    "created_at": "2026-12-22T15:12:01.667391+00:00",
     "is_visible": true,
     "include_in_resume": true
   },
@@ -308,24 +319,13 @@
     "include_in_resume": true
   },
   {
-    "id": "90553240-72b1-46ce-b4d1-04faa0f56cc0",
-    "skill_category_id": "b1a7e0d2-0000-4000-8000-000000000002",
-    "name": "Prompt Engineering",
-    "level": "Intermediate",
-    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/prompt-engineering.svg",
-    "display_order": 5,
-    "created_at": "2026-12-22T15:12:01.667391+00:00",
-    "is_visible": true,
-    "include_in_resume": true
-  },
-  {
-    "id": "6ca49ff9-5e55-4db3-b944-9b587a9fdbe5",
+    "id": "b8e8e879-f026-42c4-9b72-45c167a4dd1c",
     "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
-    "name": "Linux",
-    "level": "Intermediate",
-    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
-    "display_order": 6,
-    "created_at": "2026-12-22T15:12:01.667391+00:00",
+    "name": "Postman",
+    "level": "Beginner",
+    "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/postman-icon.svg",
+    "display_order": 5,
+    "created_at": "2026-01-25T13:10:11.266128+00:00",
     "is_visible": true,
     "include_in_resume": true
   },
@@ -346,6 +346,17 @@
     "name": "Microservices",
     "level": "Intermediate",
     "image_url": "https://portfolio.anubhavlal.dev/assets/img/skills/microservices.svg",
+    "display_order": 6,
+    "created_at": "2026-12-22T15:12:01.667391+00:00",
+    "is_visible": true,
+    "include_in_resume": true
+  },
+  {
+    "id": "6ca49ff9-5e55-4db3-b944-9b587a9fdbe5",
+    "skill_category_id": "26470252-72e2-4813-8387-4b306399a518",
+    "name": "Linux",
+    "level": "Intermediate",
+    "image_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
     "display_order": 6,
     "created_at": "2026-12-22T15:12:01.667391+00:00",
     "is_visible": true,
@@ -381,7 +392,7 @@
     "image_url": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg",
     "display_order": 9,
     "created_at": "2026-09-28T12:14:58.134923+00:00",
-    "is_visible": false,
+    "is_visible": true,
     "include_in_resume": true
   },
   {

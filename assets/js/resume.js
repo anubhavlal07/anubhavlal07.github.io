@@ -226,6 +226,12 @@
     return `${esc(entry.text.slice(0, at))}${anchor(entry.link, entry.phrase)}${esc(entry.text.slice(at + entry.phrase.length))}`;
   }
 
+  function projectBody(text) {
+    const lines = text.split(/\r?\n/).map((line) => line.replace(/^\s*[•\-–]\s*/, "").trim()).filter(Boolean);
+    if (lines.length < 2) return text ? `<p class="resume-entry-text">${esc(text)}</p>` : "";
+    return `<ul class="resume-bullets">${lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`;
+  }
+
   function section(id, title, inner) {
     if (!inner) return "";
     return `<section class="resume-section" aria-labelledby="resume-${id}"><h3 class="resume-section-title" id="resume-${id}">${esc(title)}</h3>${inner}</section>`;
@@ -273,7 +279,7 @@
                 ${p.tech ? `<p class="resume-entry-org resume-screen-only">${esc(p.tech)}</p>` : ""}
                 ${p.link ? `<p class="resume-entry-link"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(displayUrl(p.link))}</a></p>` : ""}
               </div>
-              ${p.description ? `<p class="resume-entry-text">${esc(p.description)}</p>` : ""}
+              ${projectBody(p.description)}
             </li>`
           )
           .join("")}</ul>`

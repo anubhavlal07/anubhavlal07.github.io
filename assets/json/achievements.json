@@ -1,24 +1,14 @@
 [
   {
     "id": "0da87a87-3518-46e9-aeb5-52fd9af9da83",
-    "description": "Published Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences.",
+    "description": "Published a research paper on Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences.",
     "link": "https://www.researchgate.net/publication/390611112_Face_Recognition_System_for_Real-time_Attendance_Monitoring_using_Open_CV",
-    "link_text": "Read paper",
+    "link_text": "Read",
     "display_order": 0,
     "is_visible": true,
     "include_in_resume": true,
     "created_at": "2026-12-22T15:47:02.658876+00:00",
-    "updated_at": "2026-12-22T15:47:02.658876+00:00"
-  },
-  {
-    "id": "d90ed688-5a55-4401-9fc7-a6c1dc3dfc2d",
-    "description": "Won 2nd place among 100+ participants in a cybersecurity hackathon by finding SQL injection and XSS flaws in target web apps, which led to the Supraja Technologies internship.",
-    "link": "",
-    "link_text": "",
-    "display_order": 1,
-    "is_visible": true,
-    "include_in_resume": true,
-    "created_at": "2026-12-22T15:47:02.658876+00:00",
-    "updated_at": "2026-12-22T15:47:02.658876+00:00"
+    "updated_at": "2026-12-22T18:01:57.816045+00:00",
+    "link_phrase": "Face Recognition System for Real-time Attendance Monitoring using OpenCV"
   }
 ]

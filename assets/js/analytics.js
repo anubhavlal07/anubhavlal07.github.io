@@ -1007,7 +1007,7 @@
             if (!link || !link.href) return;
 
             const isResume = link.id === "resume-link" || (link.classList && link.classList.contains("resumeButton"));
-            const isDownload = /download pdf/i.test(link.textContent || "");
+            const isDownload = /(download|view) pdf/i.test(link.textContent || "");
             const isSameOrigin = link.origin === window.location.origin;
             const isExternal = (link.href.startsWith("http") && !isSameOrigin) || link.href.startsWith("mailto");
 

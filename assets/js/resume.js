@@ -171,7 +171,7 @@
       linkedin: social(socials, /linkedin/i),
       github: social(socials, /github/i),
       achievements: (Array.isArray(row.achievements) ? row.achievements : [])
-        .map((entry) => ({ text: clean(entry.description), link: safeUrl(entry.link), linkText: clean(entry.linkText) || "Read more" }))
+        .map((entry) => ({ text: clean(entry.description), phrase: clean(entry.linkPhrase), link: safeUrl(entry.link), linkText: clean(entry.linkText) || "Read more" }))
         .filter((entry) => entry.text),
       download: safeUrl(row.resume_download_link) || safeUrl(data && data.contact && data.contact.resumeLink),
       summary,
@@ -216,6 +216,16 @@
     return `<li><a class="resume-contact-item" href="${esc(href)}"${attrs}>${inner}</a></li>`;
   }
 
+  function anchor(href, label) {
+    return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  }
+
+  function achievementText(entry) {
+    const at = entry.link && entry.phrase ? entry.text.indexOf(entry.phrase) : -1;
+    if (at === -1) return esc(entry.text);
+    return `${esc(entry.text.slice(0, at))}${anchor(entry.link, entry.phrase)}${esc(entry.text.slice(at + entry.phrase.length))}`;
+  }
+
   function section(id, title, inner) {
     if (!inner) return "";
     return `<section class="resume-section" aria-labelledby="resume-${id}"><h3 class="resume-section-title" id="resume-${id}">${esc(title)}</h3>${inner}</section>`;
@@ -233,7 +243,7 @@
 
     const actions = `<div class="resume-actions">${
       r.download
-        ? `<a class="button button-primary" href="${esc(r.download)}" target="_blank" rel="noopener">${icon("download")}<span>Download PDF</span></a>`
+        ? `<a class="button button-primary" href="${esc(r.download)}" target="_blank" rel="noopener">${icon("external")}<span>View PDF</span></a>`
         : ""
     }<button type="button" class="button" data-resume-print>${icon("printer")}<span>Print</span></button></div>`;
 
@@ -293,7 +303,7 @@
 
     const achievements = r.achievements.length
       ? `<ul class="resume-bullets">${r.achievements
-          .map((a) => `<li>${esc(a.text)}${a.link ? ` <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.linkText)}</a>` : ""}</li>`)
+          .map((a) => `<li>${achievementText(a)}${a.link ? ` ${anchor(a.link, a.linkText)}` : ""}</li>`)
           .join("")}</ul>`
       : "";
 

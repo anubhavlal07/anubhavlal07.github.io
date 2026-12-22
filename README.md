@@ -153,7 +153,7 @@ The tracker sends the full `page_url`, query string included, so nothing extra i
   `experience`, `work`, `skills`, `about` and `contact`; project pages use `project`, `flow`, `more`
   and `contact`.
 - **Link clicks** to `link_clicks`, with `click_kind` and `project_slug` when the page knows them:
-  the nav Resume link is `resume_open`, the dialog's "Download PDF" is `resume_download`, links
+  the nav Resume link is `resume_open`, the dialog's "View PDF" is `resume_download`, links
   carrying `data-project="<slug>"` are `project_code` (GitHub) or `project_demo`, `mailto:` links are
   `email`, and LinkedIn, Instagram, X/Twitter and Medium links are `social`. Anything else, including
   GitHub links without `data-project`, is left for the database trigger to classify. Same-site links

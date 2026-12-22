@@ -83,171 +83,141 @@
       },
       {
         "id": "3",
-        "name": "TypeScript",
-        "category": "languages"
-      },
-      {
-        "id": "4",
         "name": "JavaScript",
         "category": "languages"
       },
       {
-        "id": "5",
+        "id": "4",
         "name": "FastAPI",
         "category": "backend"
       },
       {
-        "id": "6",
+        "id": "5",
         "name": "Django",
         "category": "backend"
       },
       {
-        "id": "7",
+        "id": "6",
         "name": "Pydantic",
         "category": "backend"
       },
       {
-        "id": "8",
+        "id": "7",
         "name": "SQLAlchemy",
         "category": "backend"
       },
       {
-        "id": "9",
+        "id": "8",
         "name": "REST APIs",
         "category": "backend"
       },
       {
-        "id": "10",
+        "id": "9",
         "name": "AsyncIO",
         "category": "backend"
       },
       {
-        "id": "11",
+        "id": "10",
         "name": "Microservices",
         "category": "backend"
       },
       {
-        "id": "12",
+        "id": "11",
         "name": "LangGraph",
         "category": "ai"
       },
       {
-        "id": "13",
+        "id": "12",
         "name": "LangChain",
         "category": "ai"
       },
       {
-        "id": "14",
+        "id": "13",
         "name": "RAG",
         "category": "ai"
       },
       {
-        "id": "15",
+        "id": "14",
         "name": "AI Agents",
         "category": "ai"
       },
       {
-        "id": "16",
+        "id": "15",
         "name": "Tool Calling",
         "category": "ai"
       },
       {
-        "id": "17",
+        "id": "16",
         "name": "Prompt Engineering",
         "category": "ai"
       },
       {
-        "id": "18",
+        "id": "17",
         "name": "LLM Evaluation",
         "category": "ai"
       },
       {
-        "id": "19",
-        "name": "LangSmith",
-        "category": "ai"
-      },
-      {
-        "id": "20",
+        "id": "18",
         "name": "Model Context Protocol (MCP)",
         "category": "ai"
       },
       {
-        "id": "21",
-        "name": "OpenAI GPT",
-        "category": "ai"
-      },
-      {
-        "id": "22",
+        "id": "19",
         "name": "Gemini",
         "category": "ai"
       },
       {
-        "id": "23",
-        "name": "Groq",
-        "category": "ai"
-      },
-      {
-        "id": "24",
+        "id": "20",
         "name": "PostgreSQL",
         "category": "databases"
       },
       {
-        "id": "25",
-        "name": "pgvector",
-        "category": "databases"
-      },
-      {
-        "id": "26",
+        "id": "21",
         "name": "Pinecone",
         "category": "databases"
       },
       {
-        "id": "27",
-        "name": "ChromaDB",
-        "category": "databases"
-      },
-      {
-        "id": "28",
+        "id": "22",
         "name": "Supabase",
         "category": "databases"
       },
       {
-        "id": "29",
+        "id": "23",
         "name": "MySQL",
         "category": "databases"
       },
       {
-        "id": "30",
+        "id": "24",
         "name": "AWS",
         "category": "devops"
       },
       {
-        "id": "31",
+        "id": "25",
         "name": "Docker",
         "category": "devops"
       },
       {
-        "id": "32",
+        "id": "26",
         "name": "Git",
         "category": "devops"
       },
       {
-        "id": "33",
+        "id": "27",
         "name": "GitHub Actions",
         "category": "devops"
       },
       {
-        "id": "34",
+        "id": "28",
         "name": "CI/CD",
         "category": "devops"
       },
       {
-        "id": "35",
+        "id": "29",
         "name": "Postman",
         "category": "devops"
       },
       {
-        "id": "36",
+        "id": "30",
         "name": "Linux",
         "category": "devops"
       }
@@ -276,20 +246,15 @@
       }
     ],
     "created_at": "2026-01-26T11:56:52.569036+00:00",
-    "updated_at": "2026-12-22T15:15:42.764406+00:00",
+    "updated_at": "2026-12-22T16:44:00.758188+00:00",
     "auto_sync": true,
     "achievements": [
       {
         "id": "1",
         "link": "https://www.researchgate.net/publication/390611112_Face_Recognition_System_for_Real-time_Attendance_Monitoring_using_Open_CV",
-        "linkText": "Read paper",
-        "description": "Published Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences."
-      },
-      {
-        "id": "2",
-        "link": "",
-        "linkText": "",
-        "description": "Won 2nd place among 100+ participants in a cybersecurity hackathon by finding SQL injection and XSS flaws in target web apps, which led to the Supraja Technologies internship."
+        "linkText": "Read",
+        "linkPhrase": "Face Recognition System for Real-time Attendance Monitoring using OpenCV",
+        "description": "Published a research paper on Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences."
       }
     ]
   }

@@ -4,7 +4,7 @@
     "name": "Anubhav Lal",
     "title": "AI Engineer",
     "summary": [
-      "I am a Python Developer and AI Engineer with 3 years of experience building production FastAPI and Django services, REST APIs and microservices.",
+      "I am a Python Developer and AI Engineer with 3 years of experience building production FastAPI services, async REST APIs and microservices.",
       "At Altezzasys Systems, I built an enterprise RAG pipeline over 120K documents that raised answer groundedness from 71% to 92%. Before that, at Mani India Technologies, I built a LangGraph multi-agent platform serving 500+ daily users.",
       "I take features from design to release with async APIs, Pydantic contracts, LLM evaluation, automated tests, Docker, CI/CD and AWS.",
       "I hold an MCA from SRM Institute of Science and Technology and a BCA from Acharya Institute of Graduate Studies. Outside work, I enjoy football, reading, and video games."
@@ -16,7 +16,7 @@
       "LLM Evaluation"
     ],
     "created_at": "2026-01-25T13:10:06.750118+00:00",
-    "updated_at": "2026-12-22T18:32:07.318369+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "tagline": "I build AI agents that hold up in production."
   }
 ]

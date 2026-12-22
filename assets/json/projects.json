@@ -3,7 +3,7 @@
     "id": "f16dbda7-4ea6-43d6-87fa-a5d89acb0961",
     "title": "Cerebro",
     "subtitle": "LangGraph, FastAPI, PostgreSQL, pgvector, REST APIs, Next.js",
-    "description": "Multi-agent RAG research system: a LangGraph supervisor breaks down research questions, routes parallel web, academic and document tasks, and produces a cited report. Includes human-in-the-loop interrupt and resume gates, checkpoint time travel, and an offline LLM evaluation harness for citation validity, grounding, recall@k and faithfulness.",
+    "description": "Built a multi-agent RAG research system where a LangGraph supervisor splits research questions, routes parallel web, academic and document tasks, and produces a cited report.\nAdded human-in-the-loop interrupt and resume gates and checkpoint time travel.\nWrote an offline LLM evaluation harness for citation validity, grounding, recall@k and faithfulness.",
     "image_url": "https://raw.githubusercontent.com/anubhavlal07/anubhavlal07.github.io/refs/heads/main/assets/img/cerebro.png",
     "project_link": "https://cerebro.anubhavlal.dev/",
     "link_text": "Demo",
@@ -11,7 +11,7 @@
     "is_featured": true,
     "is_visible": true,
     "created_at": "2026-07-25T22:05:42.516697+00:00",
-    "updated_at": "2026-12-22T15:12:01.667391+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "include_in_resume": true,
     "flow": [
       [
@@ -37,7 +37,7 @@
     "id": "100e7cdd-20e5-408e-aef6-c69e9e2a45f1",
     "title": "Document Automation Platform",
     "subtitle": "FastAPI, Gemini, Supabase, PostgreSQL, Pydantic, CI/CD",
-    "description": "Invoice approval, PO matching, resume screening and support ticket triage workflows on one shared pipeline. Gemini outputs are limited to structured extraction with response schemas and Pydantic validation, while business rules, approvals and orchestration stay in deterministic Python services. Hardened with retry and backoff, Message-ID idempotency, dedupe hashing, dead-letter handling and confidence-based human review.",
+    "description": "Automated invoice approval, PO matching, resume screening and support ticket triage on one shared FastAPI pipeline.\nLimited Gemini to structured extraction with response schemas and Pydantic validation, keeping business rules and approvals in deterministic Python services.\nHardened it with retry and backoff, idempotency, dedupe hashing, dead-letter handling and human review, covered by 87 unit and end-to-end tests.",
     "image_url": "https://raw.githubusercontent.com/anubhavlal07/anubhavlal07.github.io/refs/heads/main/assets/img/documentAutomationPlatform.png",
     "project_link": "https://github.com/anubhavlal07/document-workflow-automation",
     "link_text": "View",
@@ -45,7 +45,7 @@
     "is_featured": false,
     "is_visible": true,
     "created_at": "2026-09-28T12:22:37.029614+00:00",
-    "updated_at": "2026-12-22T15:12:01.667391+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "include_in_resume": true,
     "flow": null
   },
@@ -53,7 +53,7 @@
     "id": "32da1751-0b5f-45ea-9b83-85c45001d44e",
     "title": "Enterprise Knowledge Assistant",
     "subtitle": "RAG, ChromaDB, BM25, Cross-Encoder Reranking, Retrieval Evaluation",
-    "description": "Hybrid semantic and keyword retrieval with Reciprocal Rank Fusion and cross-encoder reranking. Relevance thresholds drive explicit knowledge base refusals, evaluated with Hit@k, MRR, grounding quality and refusal accuracy.",
+    "description": "Built hybrid semantic and BM25 keyword retrieval with Reciprocal Rank Fusion and cross-encoder reranking.\nSet relevance thresholds that return an explicit refusal when the knowledge base cannot answer.\nEvaluated retrieval and answers with Hit@k, MRR, grounding quality and refusal accuracy.",
     "image_url": "https://raw.githubusercontent.com/anubhavlal07/anubhavlal07.github.io/refs/heads/main/assets/img/enterpriseKnowledgeAssistant.png",
     "project_link": "https://github.com/anubhavlal07/enterprise-knowledge-assistant",
     "link_text": "View",
@@ -61,7 +61,7 @@
     "is_featured": false,
     "is_visible": true,
     "created_at": "2026-09-28T12:22:37.029614+00:00",
-    "updated_at": "2026-12-22T15:12:01.667391+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "include_in_resume": true,
     "flow": null
   }

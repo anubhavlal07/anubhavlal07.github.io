@@ -3,12 +3,24 @@
     "id": "0da87a87-3518-46e9-aeb5-52fd9af9da83",
     "description": "Published a research paper on Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences.",
     "link": "https://www.researchgate.net/publication/390611112_Face_Recognition_System_for_Real-time_Attendance_Monitoring_using_Open_CV",
-    "link_text": "Read",
+    "link_text": "Read Here",
     "display_order": 0,
     "is_visible": true,
     "include_in_resume": true,
     "created_at": "2026-12-22T15:47:02.658876+00:00",
-    "updated_at": "2026-12-22T18:01:57.816045+00:00",
+    "updated_at": "2026-12-22T19:39:50.323036+00:00",
     "link_phrase": "Face Recognition System for Real-time Attendance Monitoring using OpenCV"
+  },
+  {
+    "id": "c5eaa030-1e15-454a-a170-a45f4f457fa5",
+    "description": "Merged bug fixes into open-source AI projects including crewAI, Arize Phoenix, Docling, Pydantic Logfire, Comet Opik and LiveKit Agents.",
+    "link": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanubhavlal07+-user%3Aanubhavlal07&type=pullrequests",
+    "link_text": "View pull requests",
+    "display_order": 2,
+    "is_visible": true,
+    "include_in_resume": true,
+    "created_at": "2026-12-22T19:49:45.207577+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
+    "link_phrase": ""
   }
 ]

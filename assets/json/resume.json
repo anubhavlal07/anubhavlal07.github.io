@@ -7,7 +7,7 @@
     "phone": "+91 8578028430",
     "location": "Bangalore, India",
     "resume_download_link": "https://drive.google.com/file/d/1BXEP9kkRrlpYe20ojHmEuMVNDtjU6NdK/view",
-    "summary": "Python Developer and AI Engineer with 3 years of experience building production FastAPI and Django services, REST APIs and microservices. Built a LangGraph multi-agent platform serving 500+ daily users and an enterprise RAG pipeline over 120K documents that raised answer groundedness from 71% to 92%. Takes features from design to release with async APIs, Pydantic contracts, LLM evaluation, automated tests, Docker, CI/CD and AWS.",
+    "summary": "Python Developer and AI Engineer with 3 years of experience building production FastAPI services, async REST APIs and microservices. Built a LangGraph multi-agent platform serving 500+ daily users and an enterprise RAG pipeline over 120K documents that raised answer groundedness from 71% to 92%. Takes features from design to release with async APIs, Pydantic contracts, LLM evaluation, automated tests, Docker, CI/CD and AWS.",
     "education": [
       {
         "id": "2",
@@ -67,7 +67,7 @@
         "endDate": "Dec 2024",
         "location": "",
         "startDate": "Dec 2023",
-        "description": "Key Achievements:\n• Built Python and FastAPI internal tools and REST endpoints that automated recurring security assessment workflows and cut report turnaround time.\n• Wrote Python scripts for vulnerability scanning, log parsing and evidence collection, combining output from multiple tools into one structured reporting pipeline.\n• Performed vulnerability assessment and penetration testing on web applications, documenting OWASP Top 10 findings with reproducible steps and remediation guidance.\n• Applied secure coding practices such as input validation, authentication and authorization checks, and dependency review, which now carry into API and LLM application work."
+        "description": "Key Achievements:\n• Built Python and FastAPI internal tools and REST endpoints that automated security assessment workflows and cut report turnaround time.\n• Wrote Python scripts for vulnerability scanning, log parsing and evidence collection, feeding one structured reporting pipeline.\n• Penetration tested web applications against the OWASP Top 10, documenting reproducible steps and remediation guidance."
       }
     ],
     "skills": [
@@ -83,147 +83,67 @@
       },
       {
         "id": "3",
-        "name": "JavaScript",
-        "category": "languages"
-      },
-      {
-        "id": "4",
         "name": "FastAPI",
         "category": "backend"
       },
       {
-        "id": "5",
+        "id": "4",
         "name": "Pydantic",
         "category": "backend"
       },
       {
-        "id": "6",
+        "id": "5",
         "name": "SQLAlchemy",
         "category": "backend"
       },
       {
-        "id": "7",
-        "name": "REST APIs",
-        "category": "backend"
-      },
-      {
-        "id": "8",
-        "name": "AsyncIO",
-        "category": "backend"
-      },
-      {
-        "id": "9",
-        "name": "Microservices",
-        "category": "backend"
-      },
-      {
-        "id": "10",
+        "id": "6",
         "name": "LangGraph",
         "category": "ai"
       },
       {
-        "id": "11",
+        "id": "7",
         "name": "LangChain",
         "category": "ai"
       },
       {
-        "id": "12",
-        "name": "RAG",
-        "category": "ai"
-      },
-      {
-        "id": "13",
-        "name": "AI Agents",
-        "category": "ai"
-      },
-      {
-        "id": "14",
-        "name": "Tool Calling",
-        "category": "ai"
-      },
-      {
-        "id": "15",
-        "name": "Prompt Engineering",
-        "category": "ai"
-      },
-      {
-        "id": "16",
-        "name": "LLM Evaluation",
-        "category": "ai"
-      },
-      {
-        "id": "17",
-        "name": "Model Context Protocol (MCP)",
-        "category": "ai"
-      },
-      {
-        "id": "18",
-        "name": "OpenAI GPT",
-        "category": "ai"
-      },
-      {
-        "id": "19",
-        "name": "Gemini",
-        "category": "ai"
-      },
-      {
-        "id": "20",
+        "id": "8",
         "name": "PostgreSQL",
         "category": "databases"
       },
       {
-        "id": "21",
-        "name": "pgvector",
-        "category": "databases"
-      },
-      {
-        "id": "22",
+        "id": "9",
         "name": "Pinecone",
         "category": "databases"
       },
       {
-        "id": "23",
-        "name": "Supabase",
-        "category": "databases"
-      },
-      {
-        "id": "24",
+        "id": "10",
         "name": "MySQL",
         "category": "databases"
       },
       {
-        "id": "25",
+        "id": "11",
         "name": "AWS",
         "category": "devops"
       },
       {
-        "id": "26",
+        "id": "12",
         "name": "Docker",
         "category": "devops"
       },
       {
-        "id": "27",
+        "id": "13",
         "name": "Git",
         "category": "devops"
       },
       {
-        "id": "28",
+        "id": "14",
         "name": "GitHub Actions",
         "category": "devops"
       },
       {
-        "id": "29",
-        "name": "CI/CD",
-        "category": "devops"
-      },
-      {
-        "id": "30",
+        "id": "15",
         "name": "Postman",
-        "category": "devops"
-      },
-      {
-        "id": "31",
-        "name": "Linux",
         "category": "devops"
       }
     ],
@@ -232,34 +152,41 @@
         "id": "1",
         "link": "https://cerebro.anubhavlal.dev/",
         "title": "Cerebro",
-        "description": "Multi-agent RAG research system: a LangGraph supervisor breaks down research questions, routes parallel web, academic and document tasks, and produces a cited report. Includes human-in-the-loop interrupt and resume gates, checkpoint time travel, and an offline LLM evaluation harness for citation validity, grounding, recall@k and faithfulness.",
+        "description": "Built a multi-agent RAG research system where a LangGraph supervisor splits research questions, routes parallel web, academic and document tasks, and produces a cited report.\nAdded human-in-the-loop interrupt and resume gates and checkpoint time travel.\nWrote an offline LLM evaluation harness for citation validity, grounding, recall@k and faithfulness.",
         "technologies": "LangGraph, FastAPI, PostgreSQL, pgvector, REST APIs, Next.js"
       },
       {
         "id": "2",
         "link": "https://github.com/anubhavlal07/document-workflow-automation",
         "title": "Document Automation Platform",
-        "description": "Invoice approval, PO matching, resume screening and support ticket triage workflows on one shared pipeline. Gemini outputs are limited to structured extraction with response schemas and Pydantic validation, while business rules, approvals and orchestration stay in deterministic Python services. Hardened with retry and backoff, Message-ID idempotency, dedupe hashing, dead-letter handling and confidence-based human review.",
+        "description": "Automated invoice approval, PO matching, resume screening and support ticket triage on one shared FastAPI pipeline.\nLimited Gemini to structured extraction with response schemas and Pydantic validation, keeping business rules and approvals in deterministic Python services.\nHardened it with retry and backoff, idempotency, dedupe hashing, dead-letter handling and human review, covered by 87 unit and end-to-end tests.",
         "technologies": "FastAPI, Gemini, Supabase, PostgreSQL, Pydantic, CI/CD"
       },
       {
         "id": "3",
         "link": "https://github.com/anubhavlal07/enterprise-knowledge-assistant",
         "title": "Enterprise Knowledge Assistant",
-        "description": "Hybrid semantic and keyword retrieval with Reciprocal Rank Fusion and cross-encoder reranking. Relevance thresholds drive explicit knowledge base refusals, evaluated with Hit@k, MRR, grounding quality and refusal accuracy.",
+        "description": "Built hybrid semantic and BM25 keyword retrieval with Reciprocal Rank Fusion and cross-encoder reranking.\nSet relevance thresholds that return an explicit refusal when the knowledge base cannot answer.\nEvaluated retrieval and answers with Hit@k, MRR, grounding quality and refusal accuracy.",
         "technologies": "RAG, ChromaDB, BM25, Cross-Encoder Reranking, Retrieval Evaluation"
       }
     ],
     "created_at": "2026-01-26T11:56:52.569036+00:00",
-    "updated_at": "2026-12-22T18:48:26.953284+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "auto_sync": true,
     "achievements": [
       {
         "id": "1",
         "link": "https://www.researchgate.net/publication/390611112_Face_Recognition_System_for_Real-time_Attendance_Monitoring_using_Open_CV",
-        "linkText": "Read",
+        "linkText": "Read Here",
         "linkPhrase": "Face Recognition System for Real-time Attendance Monitoring using OpenCV",
         "description": "Published a research paper on Face Recognition System for Real-time Attendance Monitoring using OpenCV in the Indian Journal of Natural Sciences."
+      },
+      {
+        "id": "2",
+        "link": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanubhavlal07+-user%3Aanubhavlal07&type=pullrequests",
+        "linkText": "View pull requests",
+        "linkPhrase": "",
+        "description": "Merged bug fixes into open-source AI projects including crewAI, Arize Phoenix, Docling, Pydantic Logfire, Comet Opik and LiveKit Agents."
       }
     ]
   }

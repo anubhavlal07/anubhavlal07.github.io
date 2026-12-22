@@ -63,15 +63,14 @@
     "start_date": "Dec 2023",
     "end_date": "Dec 2024",
     "highlights": [
-      "Built Python and FastAPI internal tools and REST endpoints that automated recurring security assessment workflows and cut report turnaround time.",
-      "Wrote Python scripts for vulnerability scanning, log parsing and evidence collection, combining output from multiple tools into one structured reporting pipeline.",
-      "Performed vulnerability assessment and penetration testing on web applications, documenting OWASP Top 10 findings with reproducible steps and remediation guidance.",
-      "Applied secure coding practices such as input validation, authentication and authorization checks, and dependency review, which now carry into API and LLM application work."
+      "Built Python and FastAPI internal tools and REST endpoints that automated security assessment workflows and cut report turnaround time.",
+      "Wrote Python scripts for vulnerability scanning, log parsing and evidence collection, feeding one structured reporting pipeline.",
+      "Penetration tested web applications against the OWASP Top 10, documenting reproducible steps and remediation guidance."
     ],
     "display_order": 3,
     "is_visible": true,
     "created_at": "2026-01-25T13:10:11.477892+00:00",
-    "updated_at": "2026-12-22T15:12:01.667391+00:00",
+    "updated_at": "2026-12-22T19:49:45.207577+00:00",
     "include_in_resume": true
   }
 ]

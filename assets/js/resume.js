@@ -308,7 +308,7 @@
       : "";
 
     const achievements = r.achievements.length
-      ? `<ul class="resume-bullets">${r.achievements
+      ? `<ul class="resume-bullets resume-achievements">${r.achievements
           .map((a) => `<li>${achievementText(a)}${a.link ? ` ${anchor(a.link, a.linkText)}` : ""}</li>`)
           .join("")}</ul>`
       : "";
@@ -372,7 +372,7 @@
     const link = document.createElement("link");
     link.id = "resume-print-font";
     link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap";
     document.head.appendChild(link);
   }
 

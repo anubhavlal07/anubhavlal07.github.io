@@ -326,6 +326,11 @@ a.resume-contact-item:hover span {
   display: none;
 }
 
+.resume-achievements a {
+  font-weight: 700;
+  font-style: italic;
+}
+
 @media print {
   :root,
   :root[data-theme="dark"] {

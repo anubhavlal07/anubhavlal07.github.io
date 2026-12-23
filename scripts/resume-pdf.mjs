@@ -61,6 +61,8 @@ try {
       const faces = await document.fonts.load(`${weight} 16px Inter`, body.textContent).catch(() => []);
       if (!faces.length || faces.some((face) => face.status !== "loaded")) failed.push(weight);
     }
+    const italic = await document.fonts.load("italic 700 16px Inter", body.textContent).catch(() => []);
+    if (!italic.length || italic.some((face) => face.status !== "loaded")) failed.push("700 italic");
     await document.fonts.ready;
     document.title = `${document.querySelector(".resume-name").textContent} - Resume`;
     return failed;

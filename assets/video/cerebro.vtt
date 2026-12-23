@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.290
+This is Cerebro, my deep research agent, built with LangGraph. The graph on the left shows each step, including three points where it stops for a person to approve.
+
+00:00:10.898 --> 00:00:15.108
+I ask how well carbon offsets actually work, and start the run.
+
+00:00:19.208 --> 00:00:27.348
+The planner splits the question into sub questions and assigns each to a web or academic specialist. Nothing runs until I approve the plan.
+
+00:00:31.457 --> 00:00:38.797
+The specialists search in parallel, and a synthesizer writes a draft with numbered citations. I can edit it or approve it.
+
+00:00:42.897 --> 00:00:49.027
+A critic then checks the claims against the gathered findings, and I get one last chance to request changes.
+
+00:00:52.694 --> 00:01:02.304
+The finished report lists its sources and can be downloaded, and the panel shows tokens, cost and latency. Checkpoints let me fork the run from any earlier step.

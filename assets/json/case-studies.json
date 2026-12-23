@@ -1,5 +1,6 @@
 {
   "cerebro": {
+    "video": "cerebro",
     "problem": "A research question needs planning, evidence from several places and a report whose claims can be checked. Cerebro plans sub-questions, gathers evidence from the web, arXiv and uploaded documents, drafts a cited report, has a critic check it, and pauses at three human approval gates.",
     "choices": [
       ["A planner fans out to a nested research team", "A LangGraph subgraph runs specialists in parallel, which keeps supervisor orchestration and the team hierarchy visible as separate layers."],

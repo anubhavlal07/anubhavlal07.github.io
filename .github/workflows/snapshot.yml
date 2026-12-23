@@ -21,11 +21,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/snapshot.mjs
-      - run: node scripts/build-pages.mjs
       - run: node scripts/open-source.mjs
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: node scripts/build-pages.mjs
       - name: Render resume PDF
         id: resume
         continue-on-error: true
@@ -35,7 +35,7 @@ jobs:
           node scripts/resume-pdf.mjs
       - name: Commit changes
         run: |
-          git add -A -- assets/json assets/resume projects sitemap.xml
+          git add -A -- assets/json assets/resume projects sitemap.xml index.html
           if git diff --cached --quiet; then
             echo "no content changes"
             exit 0

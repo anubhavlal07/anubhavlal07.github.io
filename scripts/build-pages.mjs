@@ -26,21 +26,24 @@ const sandbox = {
     getElementById: () => null,
     documentElement: { dataset: {} },
   },
+  matchMedia: () => ({ matches: false }),
 };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
-for (const file of ["assets/js/icons.js", "assets/js/data.js", "assets/js/work.js"]) {
+for (const file of ["assets/js/icons.js", "assets/js/data.js", "assets/js/work.js", "assets/js/hero.js", "assets/js/open-source.js"]) {
   vm.runInContext(await read(file), sandbox, { filename: file });
 }
-const { esc, icon, normalize, slugify, renderFlow } = sandbox.Site;
+const { esc, icon, normalize, slugify, renderFlow, hero, ossProof, ossStats } = sandbox.Site;
 
 const raw = {
   profile: await readJson("assets/json/profile.json"),
   social_links: await readJson("assets/json/social_links.json"),
   resume: await readJson("assets/json/resume.json"),
   projects: await readJson("assets/json/projects.json"),
+  experience: await readJson("assets/json/experience.json"),
 };
 const content = normalize(raw);
+const openSource = await readJson("assets/json/open-source.json").catch(() => null);
 const caseStudies = await readJson("assets/json/case-studies.json").catch(() => ({}));
 const name = content.profile.name || "Anubhav Lal";
 const jobTitle = content.profile.title || "";
@@ -331,12 +334,12 @@ function page(project) {
 
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=20" />
-  <link rel="stylesheet" href="/assets/css/nav.css?v=20" />
-  <link rel="stylesheet" href="/assets/css/work.css?v=20" />
-  <link rel="stylesheet" href="/assets/css/about.css?v=20" />
-  <link rel="stylesheet" href="/assets/css/resume.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=21" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=21" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=21" />
+  <link rel="stylesheet" href="/assets/css/work.css?v=21" />
+  <link rel="stylesheet" href="/assets/css/about.css?v=21" />
+  <link rel="stylesheet" href="/assets/css/resume.css?v=21" />
 
   <script type="application/ld+json">
     ${jsonLd(project, url, description, row)}
@@ -403,15 +406,15 @@ function page(project) {
     <article class="resume-dialog-inner" id="resume-dialog-body"></article>
   </dialog>
 
-  <script src="/assets/js/supabaseClient.js?v=20" defer></script>
-  <script src="/assets/js/icons.js?v=20" defer></script>
-  <script src="/assets/js/data.js?v=20" defer></script>
-  <script src="/assets/js/nav.js?v=20" defer></script>
-  <script src="/assets/js/motion.js?v=20" defer></script>
-  <script src="/assets/js/background.js?v=20" defer></script>
-  <script src="/assets/js/resume.js?v=20" defer></script>
-  <script src="/assets/js/disableInput.js?v=20" defer></script>
-  <script src="/assets/js/analytics.js?v=20" defer></script>
+  <script src="/assets/js/supabaseClient.js?v=21" defer></script>
+  <script src="/assets/js/icons.js?v=21" defer></script>
+  <script src="/assets/js/data.js?v=21" defer></script>
+  <script src="/assets/js/nav.js?v=21" defer></script>
+  <script src="/assets/js/motion.js?v=21" defer></script>
+  <script src="/assets/js/background.js?v=21" defer></script>
+  <script src="/assets/js/resume.js?v=21" defer></script>
+  <script src="/assets/js/disableInput.js?v=21" defer></script>
+  <script src="/assets/js/analytics.js?v=21" defer></script>
 </body>
 
 </html>
@@ -446,6 +449,27 @@ ${urls.join("\n")}
 `;
 }
 
+function setElement(html, tag, id, attributes, inner) {
+  const pattern = new RegExp(`<${tag}\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?</${tag}>`);
+  if (!pattern.test(html)) throw new Error(`index.html: #${id} not found`);
+  return html.replace(pattern, () => `<${tag} ${attributes}${inner ? "" : " hidden"}>${inner}</${tag}>`);
+}
+
+function home(source) {
+  const { profile, contact, socials, experience } = content;
+  const stats = openSource && openSource.stats;
+  return [
+    ["p", "hero-status", 'class="hero-status" id="hero-status"', hero.statusHtml(profile, experience, contact)],
+    ["h1", "hero-title", 'class="hero-title" id="hero-title"', esc(hero.headline(profile))],
+    ["p", "hero-lede", 'class="hero-lede" id="hero-lede"', esc(profile.lede)],
+    ["p", "hero-proof", 'class="hero-proof" id="hero-proof"', ossProof(stats)],
+    ["ul", "hero-stack", 'class="hero-stack" id="hero-stack" role="list" aria-label="Focus areas"', hero.stackHtml(profile)],
+    ["a", "hero-email", `href="${esc(hero.emailHref(contact))}" class="button button-primary" id="hero-email"`, hero.emailHtml(contact)],
+    ["ul", "hero-social", 'class="hero-social" id="hero-social" role="list"', hero.socialHtml(socials)],
+    ["dl", "oss-stats", 'class="oss-stats" id="oss-stats"', ossStats(stats)],
+  ].reduce((html, args) => setElement(html, ...args), source);
+}
+
 async function writeIfChanged(path, next) {
   const file = join(root, path);
   const previous = await readFile(file, "utf8").catch(() => null);
@@ -474,5 +498,6 @@ for (const entry of await readdir(outDir)) {
 }
 
 if (await writeIfChanged("sitemap.xml", sitemap())) changed += 1;
+if (await writeIfChanged("index.html", home((await read("index.html")).replace(/\r\n/g, "\n")))) changed += 1;
 
 console.log(changed ? `${changed} file(s) changed, ${projects.length} project page(s)` : `no changes, ${projects.length} project page(s)`);

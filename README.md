@@ -82,22 +82,34 @@ featured state and ordering follow `is_visible`, `is_featured` and `display_orde
 
 `scripts/snapshot.mjs` writes the snapshots using the public anon key, and
 `.github/workflows/snapshot.yml` runs it every night (and on demand from the Actions tab),
-then runs `scripts/build-pages.mjs` and `scripts/resume-pdf.mjs`, committing `assets/json`,
-`assets/resume`, `projects/` and `sitemap.xml` only when something changed. To refresh by hand: `node scripts/snapshot.mjs && node scripts/build-pages.mjs`.
+then runs `scripts/open-source.mjs`, `scripts/build-pages.mjs` and `scripts/resume-pdf.mjs`, committing `assets/json`,
+`assets/resume`, `projects/`, `sitemap.xml` and `index.html` only when something changed. To refresh by hand: `node scripts/snapshot.mjs && node scripts/build-pages.mjs`.
 
 ## Open Source Section
 
-The home page lists the six most-starred public repositories, other than my own, that have a merged
-pull request of mine. `scripts/open-source.mjs` (Node 22, no dependencies) searches GitHub's GraphQL
-API, 100 results per page, and writes `assets/json/open-source.json`; the nightly snapshot workflow
-runs it with its own `GITHUB_TOKEN` and commits the file when it changes. Visitors' browsers only read
-that JSON and never call GitHub.
+The hero and the section head show how many of my pull requests are merged in other people's public
+repositories, and how many of those are in repositories with 1,000 or more stars. Below them, nine
+repositories are listed: the AI projects named in `AI_FIRST` in `scripts/open-source.mjs`, in that
+order and only where a pull request is merged, then the most-starred of the rest.
+
+`scripts/open-source.mjs` (Node 22, no dependencies) searches GitHub's GraphQL API, 100 results per
+page, and writes `assets/json/open-source.json`; the nightly snapshot workflow runs it with its own
+`GITHUB_TOKEN` and commits the file when it changes. Visitors' browsers only read that JSON and never
+call GitHub. GitHub search returns at most 1,000 results, so past that the totals are left out rather
+than undercounted. Without totals the counters stay hidden.
 
 One pull request is shown per repository: features and fixes come first, then anything else, then
 docs, chore, test and refactor changes, newest first within each group. Titles lose a leading
 `fix(scope):`-style prefix and gain a capital letter. If GitHub cannot be reached, the script logs a
 warning and keeps the previous file. To refresh by hand:
-`GITHUB_TOKEN=$(gh auth token) node scripts/open-source.mjs`.
+`GITHUB_TOKEN=$(gh auth token) node scripts/open-source.mjs && node scripts/build-pages.mjs`.
+
+## Home Page Prerender
+
+`scripts/build-pages.mjs` also writes the hero text, links and open source totals into `index.html`
+from the snapshots, so they are in place at first paint and do not shift the layout when the scripts
+load. The experience list starts as a placeholder in the HTML for the same reason. Do not edit those
+hero elements by hand; the next run overwrites them.
 
 ## Resume PDF
 

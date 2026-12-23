@@ -1,8 +1,26 @@
 (() => {
+  if (!window.Site) return;
+
+  const number = (value) => value.toLocaleString("en-US");
+  const counted = (stats) =>
+    stats && Number.isInteger(stats.merged) && stats.merged > 0 && Number.isInteger(stats.popular) && stats.popular >= 0;
+
+  Site.ossProof = (stats) =>
+    counted(stats)
+      ? `<a class="hero-proof-link" href="#open-source"><strong>${number(stats.merged)}</strong> merged pull requests in other people’s projects, <strong>${number(stats.popular)}</strong> in repositories with 1,000+ stars</a>`
+      : "";
+
+  Site.ossStats = (stats) =>
+    counted(stats)
+      ? `<div class="oss-stat"><dt>Merged pull requests</dt><dd>${number(stats.merged)}</dd></div><div class="oss-stat"><dt>In repositories with 1,000+ stars</dt><dd>${number(stats.popular)}</dd></div>`
+      : "";
+
   const section = document.getElementById("open-source");
   const list = document.getElementById("oss-list");
-  if (!section || !list || !window.Site) return;
+  if (!section || !list) return;
 
+  const totals = document.getElementById("oss-stats");
+  const proof = document.getElementById("hero-proof");
   const { esc } = Site;
   const source = new URL("../json/open-source.json", (document.currentScript && document.currentScript.src) || location.href);
 
@@ -27,9 +45,19 @@
     </li>`;
   }
 
+  const fill = (element, html) => {
+    if (!element || !html) return;
+    element.innerHTML = html;
+    element.hidden = false;
+  };
+
   fetch(source)
-    .then((response) => (response.ok ? response.json() : []))
-    .then((rows) => {
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      const rows = Array.isArray(data) ? data : data && data.projects;
+      const stats = data && data.stats;
+      fill(proof, Site.ossProof(stats));
+      fill(totals, Site.ossStats(stats));
       const items = (Array.isArray(rows) ? rows : []).filter(valid);
       if (!items.length) return;
       list.innerHTML = items.map(card).join("");

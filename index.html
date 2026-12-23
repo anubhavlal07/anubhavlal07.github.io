@@ -52,16 +52,16 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20" />
-  <link rel="stylesheet" href="assets/css/base.css?v=20" />
-  <link rel="stylesheet" href="assets/css/nav.css?v=20" />
-  <link rel="stylesheet" href="assets/css/hero.css?v=20" />
-  <link rel="stylesheet" href="assets/css/work.css?v=20" />
-  <link rel="stylesheet" href="assets/css/experience.css?v=20" />
-  <link rel="stylesheet" href="assets/css/open-source.css?v=20" />
-  <link rel="stylesheet" href="assets/css/skills.css?v=20" />
-  <link rel="stylesheet" href="assets/css/about.css?v=20" />
-  <link rel="stylesheet" href="assets/css/resume.css?v=20" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=21" />
+  <link rel="stylesheet" href="assets/css/base.css?v=21" />
+  <link rel="stylesheet" href="assets/css/nav.css?v=21" />
+  <link rel="stylesheet" href="assets/css/hero.css?v=21" />
+  <link rel="stylesheet" href="assets/css/work.css?v=21" />
+  <link rel="stylesheet" href="assets/css/experience.css?v=21" />
+  <link rel="stylesheet" href="assets/css/open-source.css?v=21" />
+  <link rel="stylesheet" href="assets/css/skills.css?v=21" />
+  <link rel="stylesheet" href="assets/css/about.css?v=21" />
+  <link rel="stylesheet" href="assets/css/resume.css?v=21" />
 
   <script type="application/ld+json">
     {
@@ -189,14 +189,15 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-status" id="hero-status"></p>
-          <h1 class="hero-title" id="hero-title"><span class="skeleton" style="width:min(14ch,90%);height:1em"></span></h1>
-          <p class="hero-lede" id="hero-lede"></p>
-          <ul class="hero-stack" id="hero-stack" role="list" aria-label="Focus areas"></ul>
+          <p class="hero-status" id="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span class="hero-status-role">AI Engineer at Altezzasys Systems Pvt. Ltd.</span><span class="hero-status-place"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span></p>
+          <h1 class="hero-title" id="hero-title">I build AI agents that hold up in production.</h1>
+          <p class="hero-lede" id="hero-lede">I am a Python Developer and AI Engineer with 3 years of experience building production FastAPI services, async REST APIs and microservices.</p>
+          <p class="hero-proof" id="hero-proof"><a class="hero-proof-link" href="#open-source"><strong>152</strong> merged pull requests in other people’s projects, <strong>97</strong> in repositories with 1,000+ stars</a></p>
+          <ul class="hero-stack" id="hero-stack" role="list" aria-label="Focus areas"><li class="chip">LLM Agents &amp; Multi-Agent Systems</li><li class="chip">RAG &amp; Retrieval Engineering</li><li class="chip">FastAPI &amp; Backend Engineering</li><li class="chip">LLM Evaluation</li></ul>
           <div class="hero-actions" id="hero-actions">
-            <a href="#contact" class="button button-primary" id="hero-email">Get in touch</a>
+            <a href="mailto:anubhavlal.work@gmail.com" class="button button-primary" id="hero-email"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Email me</span></a>
             <a href="#work" class="button" id="hero-work">See my work</a>
-            <ul class="hero-social" id="hero-social" role="list"></ul>
+            <ul class="hero-social" id="hero-social" role="list"><li><a class="icon-button" href="https://www.linkedin.com/in/anubhavl/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li><li><a class="icon-button" href="https://github.com/anubhavlal07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></li><li><a class="icon-button" href="https://anubhavlal07.github.io/terminal" target="_blank" rel="noopener noreferrer" aria-label="Terminal"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3"/><path d="M12 15h6"/></svg></a></li></ul>
           </div>
         </div>
         <figure class="hero-visual" id="hero-visual" aria-label="Featured project"></figure>
@@ -208,7 +209,24 @@
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="experience-title">Experience</h2>
         </header>
-        <ol class="experience-list" id="experience-list" role="list"></ol>
+        <ol class="experience-list" id="experience-list" role="list" aria-busy="true">
+          <li class="job" aria-hidden="true">
+            <span class="skeleton" style="width:9ch;height:0.9em"></span>
+            <div class="job-main">
+              <span class="skeleton" style="width:min(22ch,80%);height:1.3em"></span>
+              <span class="skeleton" style="width:min(14ch,60%);height:1em"></span>
+              <span class="skeleton" style="width:100%;height:2.8em"></span>
+            </div>
+          </li>
+          <li class="job" aria-hidden="true">
+            <span class="skeleton" style="width:9ch;height:0.9em"></span>
+            <div class="job-main">
+              <span class="skeleton" style="width:min(22ch,80%);height:1.3em"></span>
+              <span class="skeleton" style="width:min(14ch,60%);height:1em"></span>
+              <span class="skeleton" style="width:100%;height:2.8em"></span>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -226,8 +244,9 @@
       <div class="container">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="oss-title">Open source</h2>
-          <p class="section-lede">Merged pull requests in other people’s projects, ranked by GitHub stars.</p>
+          <p class="section-lede">Merged pull requests in other people’s projects, AI projects first.</p>
         </header>
+        <dl class="oss-stats" id="oss-stats"><div class="oss-stat"><dt>Merged pull requests</dt><dd>152</dd></div><div class="oss-stat"><dt>In repositories with 1,000+ stars</dt><dd>97</dd></div></dl>
         <ul class="oss-list" id="oss-list" role="list"></ul>
         <a class="text-link oss-more" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanubhavlal07+-user%3Aanubhavlal07&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">All merged pull requests<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
@@ -269,22 +288,22 @@
     <article class="resume-dialog-inner" id="resume-dialog-body"></article>
   </dialog>
 
-  <script src="assets/js/supabaseClient.js?v=20" defer></script>
-  <script src="assets/js/icons.js?v=20" defer></script>
-  <script src="assets/js/data.js?v=20" defer></script>
-  <script src="assets/js/nav.js?v=20" defer></script>
-  <script src="assets/js/hero.js?v=20" defer></script>
-  <script src="assets/js/motion.js?v=20" defer></script>
-  <script src="assets/js/background.js?v=20" defer></script>
-  <script src="assets/js/work.js?v=20" defer></script>
-  <script src="assets/js/open-source.js?v=20" defer></script>
-  <script src="assets/js/experience.js?v=20" defer></script>
-  <script src="assets/js/skills.js?v=20" defer></script>
-  <script src="assets/js/about.js?v=20" defer></script>
-  <script src="assets/js/resume.js?v=20" defer></script>
-  <script src="assets/js/disableInput.js?v=20" defer></script>
-  <script src="assets/js/analytics.js?v=20" defer></script>
-  <script src="assets/js/pwa.js?v=20" defer></script>
+  <script src="assets/js/supabaseClient.js?v=21" defer></script>
+  <script src="assets/js/icons.js?v=21" defer></script>
+  <script src="assets/js/data.js?v=21" defer></script>
+  <script src="assets/js/nav.js?v=21" defer></script>
+  <script src="assets/js/hero.js?v=21" defer></script>
+  <script src="assets/js/motion.js?v=21" defer></script>
+  <script src="assets/js/background.js?v=21" defer></script>
+  <script src="assets/js/work.js?v=21" defer></script>
+  <script src="assets/js/open-source.js?v=21" defer></script>
+  <script src="assets/js/experience.js?v=21" defer></script>
+  <script src="assets/js/skills.js?v=21" defer></script>
+  <script src="assets/js/about.js?v=21" defer></script>
+  <script src="assets/js/resume.js?v=21" defer></script>
+  <script src="assets/js/disableInput.js?v=21" defer></script>
+  <script src="assets/js/analytics.js?v=21" defer></script>
+  <script src="assets/js/pwa.js?v=21" defer></script>
 </body>
 
 </html>

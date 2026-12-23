@@ -80,6 +80,32 @@
   line-height: 1.6;
 }
 
+.hero-proof {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.hero-proof-link {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.625rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.22em;
+}
+
+.hero-proof-link strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero-proof-link:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
 .hero-stack {
   display: flex;
   flex-wrap: wrap;
@@ -109,6 +135,10 @@
   position: relative;
   min-width: 0;
   padding-bottom: var(--space-6);
+}
+
+.hero-visual:empty {
+  visibility: hidden;
 }
 
 .hero-visual::before {

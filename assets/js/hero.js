@@ -6,7 +6,7 @@
   const emailEl = document.getElementById("hero-email");
   const socialEl = document.getElementById("hero-social");
   const visualEl = document.getElementById("hero-visual");
-  if (!window.Site || typeof Site.onContent !== "function" || !titleEl) return;
+  if (!window.Site || typeof Site.onContent !== "function") return;
 
   const esc = Site.esc;
   const icon = (name) => (typeof Site.icon === "function" ? Site.icon(name) : "");
@@ -27,27 +27,53 @@
     return list.find((item) => item.current) || list[list.length - 1] || null;
   }
 
-  function renderStatus(profile, experience, contact) {
-    if (!statusEl) return;
+  function statusHtml(profile, experience, contact) {
     const role = currentRole(experience);
     const title = profile.title || (role && role.role) || "";
     const company = role && role.current ? role.company : "";
     const parts = [];
     if (title) parts.push(`<span class="hero-status-role">${esc(title)}${company ? ` at ${esc(company)}` : ""}</span>`);
     if (contact.location) parts.push(`<span class="hero-status-place">${icon("pin")}${esc(contact.location)}</span>`);
-    statusEl.innerHTML = parts.length ? `<span class="hero-status-dot" aria-hidden="true"></span>${parts.join("")}` : "";
-    statusEl.hidden = !parts.length;
+    return parts.length ? `<span class="hero-status-dot" aria-hidden="true"></span>${parts.join("")}` : "";
+  }
+
+  function headline(profile) {
+    const hasTagline = profile.tagline && profile.tagline !== profile.title;
+    return hasTagline ? profile.tagline : profile.name || profile.title || "";
+  }
+
+  const stackHtml = (profile) => (profile.worksOn || []).map((item) => `<li class="chip">${esc(item)}</li>`).join("");
+
+  const emailHtml = (contact) => (contact.email ? `${icon("mail")}<span>Email me</span>` : `<span>Get in touch</span>`);
+
+  const emailHref = (contact) => (contact.email ? `mailto:${contact.email}` : "#contact");
+
+  const socialHtml = (socials) =>
+    (socials || [])
+      .map((social) => {
+        const href = safeUrl(social.url);
+        if (!href) return "";
+        return `<li><a class="icon-button" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(social.name)}">${icon(social.icon)}</a></li>`;
+      })
+      .join("");
+
+  Site.hero = { statusHtml, headline, stackHtml, emailHtml, emailHref, socialHtml };
+  if (!titleEl) return;
+
+  function renderStatus(profile, experience, contact) {
+    if (!statusEl) return;
+    statusEl.innerHTML = statusHtml(profile, experience, contact);
+    statusEl.hidden = !statusEl.innerHTML;
   }
 
   function renderIntro(profile) {
-    const hasTagline = profile.tagline && profile.tagline !== profile.title;
-    titleEl.textContent = hasTagline ? profile.tagline : profile.name || profile.title || "";
+    titleEl.textContent = headline(profile);
     if (ledeEl) {
       ledeEl.textContent = profile.lede || "";
       ledeEl.hidden = !profile.lede;
     }
     if (stackEl) {
-      stackEl.innerHTML = (profile.worksOn || []).map((item) => `<li class="chip">${esc(item)}</li>`).join("");
+      stackEl.innerHTML = stackHtml(profile);
       stackEl.hidden = !stackEl.children.length;
     }
   }
@@ -57,22 +83,11 @@
       if (contact.resumeLink) link.setAttribute("href", contact.resumeLink);
     });
     if (emailEl) {
-      if (contact.email) {
-        emailEl.setAttribute("href", `mailto:${contact.email}`);
-        emailEl.innerHTML = `${icon("mail")}<span>Email me</span>`;
-      } else {
-        emailEl.setAttribute("href", "#contact");
-        emailEl.innerHTML = `<span>Get in touch</span>`;
-      }
+      emailEl.setAttribute("href", emailHref(contact));
+      emailEl.innerHTML = emailHtml(contact);
     }
     if (socialEl) {
-      socialEl.innerHTML = (socials || [])
-        .map((social) => {
-          const href = safeUrl(social.url);
-          if (!href) return "";
-          return `<li><a class="icon-button" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(social.name)}">${icon(social.icon)}</a></li>`;
-        })
-        .join("");
+      socialEl.innerHTML = socialHtml(socials);
       socialEl.hidden = !socialEl.children.length;
     }
   }

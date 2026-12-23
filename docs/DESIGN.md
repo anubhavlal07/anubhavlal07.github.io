@@ -46,6 +46,8 @@ content.contact     { email, location, resumeLink }
 content.resume      raw resume row (JSONB sections)
 ```
 
+The hero shows the open source totals from `assets/json/open-source.json` under the lede, at every screen size, and stays hidden without them. `scripts/build-pages.mjs` prerenders the hero into `index.html` with the same functions the browser uses (`Site.hero`, `Site.ossProof`, `Site.ossStats`), so nothing moves when content arrives.
+
 The hero headline is `profile.tagline` when it differs from the title; otherwise it's the name. The hero run card lists the featured project's `flow` steps, or its tech list when `flow` is null. The featured tile keeps its screenshot at its natural 1264:848 ratio beside the text and draws the flow in a full-width "How it works" strip underneath: horizontal when each step gets at least 8.25rem, vertical otherwise.
 
 `slug` follows `Site.slugify(title)` and names the project page at `/projects/<slug>/`. Tiles carry an external link with `data-project="<slug>"` (read by analytics) and an internal "Details" link to that page.

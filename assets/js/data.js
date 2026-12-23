@@ -1,5 +1,6 @@
 (() => {
   const TABLES = ["profile", "social_links", "skills", "skill_items", "experience", "education", "projects", "achievements", "resume"];
+  const RESUME_PDF = "/assets/resume/Anubhav-Lal-Resume.pdf";
   const LEVELS = { beginner: 1, intermediate: 2, skillful: 3, advanced: 3, expert: 3 };
   const JSON_BASE = new URL("../json/", (document.currentScript && document.currentScript.src) || location.href);
   const listeners = [];
@@ -131,7 +132,7 @@
     const contact = {
       email: text(resumeRow.email),
       location: text(resumeRow.location),
-      resumeLink: text(resumeRow.resume_download_link),
+      resumeLink: RESUME_PDF,
     };
 
     return { profile, socials, skills, experience, projects, education, achievements, contact, resume: resumeRow };

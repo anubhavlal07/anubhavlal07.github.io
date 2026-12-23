@@ -26,9 +26,16 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Render resume PDF
+        id: resume
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --no-package-lock puppeteer@26.3.0
+          node scripts/resume-pdf.mjs
       - name: Commit changes
         run: |
-          git add -A -- assets/json projects sitemap.xml
+          git add -A -- assets/json assets/resume projects sitemap.xml
           if git diff --cached --quiet; then
             echo "no content changes"
             exit 0
@@ -37,3 +44,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: snapshot portfolio content"
           git push
+      - name: Report resume failure
+        if: steps.resume.outcome == 'failure'
+        run: |
+          echo "::error::Resume PDF was not rebuilt; the previous file is still published"
+          exit 1

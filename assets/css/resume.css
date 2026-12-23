@@ -409,6 +409,8 @@ a.resume-contact-item:hover span {
   .resume-dialog-inner,
   .resume-dialog-inner * {
     font-feature-settings: normal;
+    font-variant-ligatures: none;
+    font-variant-numeric: normal;
     text-rendering: auto;
     text-wrap: wrap;
     hyphens: manual;

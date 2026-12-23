@@ -32,6 +32,7 @@ anubhavlal07.github.io/
 │   │   ├── base.css                 # Reset, typography, layout primitives, shared controls
 │   │   └── nav, hero, work, open-source, experience, skills, about, resume .css
 │   ├── img/                         # Avatar, favicon, project screenshots, skill logos
+│   ├── resume/                      # Generated resume PDF and its content hash
 │   ├── js/
 │   │   ├── supabaseClient.js        # Minimal Supabase REST client (global `supabase`)
 │   │   ├── data.js                  # Loads all tables, falls back to JSON, normalises content
@@ -55,6 +56,7 @@ anubhavlal07.github.io/
 ├── scripts/snapshot.mjs             # Writes assets/json from Supabase (no dependencies)
 ├── scripts/open-source.mjs          # Writes assets/json/open-source.json from GitHub
 ├── scripts/build-pages.mjs          # Writes projects/ and sitemap.xml from assets/json
+├── scripts/resume-pdf.mjs           # Prints the resume dialog to assets/resume (needs puppeteer)
 ├── index.html                       # Single-page entry point
 ├── sitemap.xml                      # Generated: home plus every project page
 ├── sw.js                            # Service worker (network-first pages and JSON)
@@ -80,8 +82,8 @@ featured state and ordering follow `is_visible`, `is_featured` and `display_orde
 
 `scripts/snapshot.mjs` writes the snapshots using the public anon key, and
 `.github/workflows/snapshot.yml` runs it every night (and on demand from the Actions tab),
-then runs `scripts/build-pages.mjs`, committing `assets/json`, `projects/` and `sitemap.xml` only
-when something changed. To refresh by hand: `node scripts/snapshot.mjs && node scripts/build-pages.mjs`.
+then runs `scripts/build-pages.mjs` and `scripts/resume-pdf.mjs`, committing `assets/json`,
+`assets/resume`, `projects/` and `sitemap.xml` only when something changed. To refresh by hand: `node scripts/snapshot.mjs && node scripts/build-pages.mjs`.
 
 ## Open Source Section
 
@@ -96,6 +98,29 @@ docs, chore, test and refactor changes, newest first within each group. Titles l
 `fix(scope):`-style prefix and gain a capital letter. If GitHub cannot be reached, the script logs a
 warning and keeps the previous file. To refresh by hand:
 `GITHUB_TOKEN=$(gh auth token) node scripts/open-source.mjs`.
+
+## Resume PDF
+
+"View PDF" in the resume dialog, and the Resume link's fallback address, open
+`/assets/resume/Anubhav-Lal-Resume.pdf`. The `resume_download_link` column is no longer used.
+
+`scripts/resume-pdf.mjs` serves the site locally, opens it with `?notrack` in headless Chrome, blocks
+Supabase so the content comes from the `assets/json` snapshots, opens the resume dialog and prints it
+with the site's A4 print styles, set in Inter. Links stay clickable and the text stays selectable.
+
+- The PDF is rewritten only when the hash in `assets/resume/resume.sha256` changes. The hash covers
+  the rendered resume and the `tokens`, `base` and `resume` stylesheets. Delete that file to force a
+  rebuild.
+- A resume longer than 2 pages, or a missing web font, fails the step and keeps the previous PDF. In
+  the workflow the other snapshot changes are still committed, then the run is marked failed.
+
+To rebuild by hand:
+
+```bash
+npm install --no-save --no-package-lock puppeteer@26.3.0
+npx puppeteer browsers install chrome
+node scripts/resume-pdf.mjs
+```
 
 ## Project Pages
 
@@ -132,7 +157,7 @@ kept to `a-z 0-9 . _ / -`, at most 64 characters.
 | Where the link lives | Link |
 |---|---|
 | LinkedIn featured section | `https://portfolio.anubhavlal.dev/?ref=linkedin-featured` |
-| Resume PDF | `https://portfolio.anubhavlal.dev/?ref=resume` |
+| Resume PDF (added automatically) | `https://portfolio.anubhavlal.dev/?ref=resume` |
 | A GitHub README | `https://portfolio.anubhavlal.dev/projects/cerebro/?ref=github-cerebro` |
 | A newsletter | `https://portfolio.anubhavlal.dev/?utm_source=newsletter&utm_campaign=october` |
 
@@ -196,4 +221,21 @@ Hosted on **GitHub Pages** at the custom domain in `CNAME`. There is no build st
 
 ## Case studies
 
-Project pages take their problem, design, evaluation, failure and demo sections from `assets/json/case-studies.json`; demo videos live in `assets/video/`. Run `node scripts/build-pages.mjs` after editing.
+Project pages take their demo, problem, design, evaluation and failure sections from
+`assets/json/case-studies.json`, keyed by project slug. The content is edited in the dashboard and
+stored in the Supabase table `case_studies`; the nightly snapshot writes the visible rows to the JSON
+file and `scripts/build-pages.mjs` renders them, so an edit appears after the next run.
+
+| Column | Value |
+|---|---|
+| `project_slug` | the project's slug |
+| `problem` | text |
+| `choices` | array of `[title, text]` |
+| `results` | `{ head, rows, note, link: [label, url] }` or null |
+| `failure` | `{ broke, fix, link: [label, url] }` or null |
+| `video_url`, `poster_url`, `captions_url` | site paths such as `/assets/video/cerebro.mp4`, or `https` URLs |
+
+Only `https` and site-relative URLs are rendered. Captions on another origin must be served with CORS
+headers (Supabase Storage public buckets are). If the table is missing, the request fails or it
+returns no rows, the previous JSON file is kept, so hiding every case study does not remove them; to do
+that, set the file to `{}` by hand.

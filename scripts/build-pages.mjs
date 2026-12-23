@@ -164,44 +164,68 @@ function moreProjects(current) {
       </section>`;
 }
 
-const externalLink = ([label, url]) =>
-  `<p><a class="text-link" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a></p>`;
+const assetUrl = (value) => {
+  const url = typeof value === "string" ? value.trim() : "";
+  try {
+    if (url.startsWith("/")) return new URL(url, SITE).origin === new URL(SITE).origin && !url.startsWith("//") ? url : "";
+    return /^https:\/\//i.test(url) && new URL(url) ? url : "";
+  } catch {
+    return "";
+  }
+};
+
+const externalLink = (link) => {
+  const [label, url] = Array.isArray(link) ? link : [];
+  const href = assetUrl(url);
+  return label && href
+    ? `<p><a class="text-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a></p>`
+    : "";
+};
 
 const caseSection = (id, heading, body) => `<section class="case-section" id="${id}" aria-labelledby="${id}-title">
         <h2 class="case-heading" id="${id}-title">${heading}</h2>
         ${body}
       </section>`;
 
-function caseStudy(project) {
-  const study = caseStudies[project.slug];
-  if (!study) return "";
-  const parts = [];
-  if (study.video) {
-    const base = `/assets/video/${esc(study.video)}`;
-    parts.push(
-      caseSection(
-        "demo",
-        "Demo",
-        `<video class="case-video" controls preload="none" playsinline width="1280" height="800" poster="${base}.jpg" aria-label="${esc(project.title)} demo">
-          <source src="${base}.mp4" type="video/mp4" />
-          <track kind="captions" src="${base}.vtt" srclang="en" label="English" />
+function demo(study, title) {
+  const video = assetUrl(study.video_url);
+  if (!video) return "";
+  const poster = assetUrl(study.poster_url);
+  const captions = assetUrl(study.captions_url);
+  const cors = captions && new URL(captions, SITE).origin !== new URL(SITE).origin ? ' crossorigin="anonymous"' : "";
+  const type = /\.webm(\?|$)/i.test(video) ? "video/webm" : "video/mp4";
+  return caseSection(
+    "demo",
+    "Demo",
+    `<video class="case-video" controls preload="none" playsinline width="1280" height="800"${poster ? ` poster="${esc(poster)}"` : ""}${cors} aria-label="${esc(title)} demo">
+          <source src="${esc(video)}" type="${type}" />${captions ? `
+          <track kind="captions" src="${esc(captions)}" srclang="en" label="English" />` : ""}
         </video>
         <p class="case-note">The voice-over is AI generated.</p>`
-      )
-    );
-  }
+  );
+}
+
+const pairs = (value) => (Array.isArray(value) ? value.filter(Array.isArray) : []);
+
+function caseStudy(project) {
+  const study = Object.hasOwn(caseStudies, project.slug) ? caseStudies[project.slug] : null;
+  if (!study) return "";
+  const parts = [demo(study, project.title)].filter(Boolean);
   if (study.problem) parts.push(caseSection("problem", "Problem", `<p>${esc(study.problem)}</p>`));
-  if (study.choices) {
+  const choices = pairs(study.choices);
+  if (choices.length) {
     parts.push(
       caseSection(
         "design",
         "Design choices",
-        `<ul class="case-list" role="list">${study.choices.map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join("")}</ul>`
+        `<ul class="case-list" role="list">${choices.map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join("")}</ul>`
       )
     );
   }
-  if (study.results) {
-    const { head, rows, note, link } = study.results;
+  const head = Array.isArray(study.results?.head) ? study.results.head : [];
+  const rows = pairs(study.results?.rows);
+  if (head.length && rows.length) {
+    const { note, link } = study.results;
     parts.push(
       caseSection(
         "results",
@@ -210,13 +234,13 @@ function caseStudy(project) {
           <thead><tr>${head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead>
           <tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${esc(first)}</th>${rest.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
         </table></div>
-        <p class="case-note">${esc(note)}</p>
+        ${note ? `<p class="case-note">${esc(note)}</p>` : ""}
         ${externalLink(link)}`
       )
     );
   }
-  if (study.failure) {
-    const { broke, fix, link } = study.failure;
+  const { broke, fix, link } = study.failure || {};
+  if (broke && fix) {
     parts.push(caseSection("failure", "A failure and its fix", `<p><strong>What broke.</strong> ${esc(broke)}</p><p><strong>The fix.</strong> ${esc(fix)}</p>${externalLink(link)}`));
   }
   return parts.length ? `<div class="case-study">\n      ${parts.join("\n      ")}\n      </div>` : "";
@@ -307,12 +331,12 @@ function page(project) {
 
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/nav.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/work.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/about.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/resume.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/work.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/about.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/resume.css?v=20" />
 
   <script type="application/ld+json">
     ${jsonLd(project, url, description, row)}
@@ -379,15 +403,15 @@ function page(project) {
     <article class="resume-dialog-inner" id="resume-dialog-body"></article>
   </dialog>
 
-  <script src="/assets/js/supabaseClient.js?v=19" defer></script>
-  <script src="/assets/js/icons.js?v=19" defer></script>
-  <script src="/assets/js/data.js?v=19" defer></script>
-  <script src="/assets/js/nav.js?v=19" defer></script>
-  <script src="/assets/js/motion.js?v=19" defer></script>
-  <script src="/assets/js/background.js?v=19" defer></script>
-  <script src="/assets/js/resume.js?v=19" defer></script>
-  <script src="/assets/js/disableInput.js?v=19" defer></script>
-  <script src="/assets/js/analytics.js?v=19" defer></script>
+  <script src="/assets/js/supabaseClient.js?v=20" defer></script>
+  <script src="/assets/js/icons.js?v=20" defer></script>
+  <script src="/assets/js/data.js?v=20" defer></script>
+  <script src="/assets/js/nav.js?v=20" defer></script>
+  <script src="/assets/js/motion.js?v=20" defer></script>
+  <script src="/assets/js/background.js?v=20" defer></script>
+  <script src="/assets/js/resume.js?v=20" defer></script>
+  <script src="/assets/js/disableInput.js?v=20" defer></script>
+  <script src="/assets/js/analytics.js?v=20" defer></script>
 </body>
 
 </html>

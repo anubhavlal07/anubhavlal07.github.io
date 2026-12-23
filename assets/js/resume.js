@@ -66,7 +66,7 @@
   }
 
   function displayUrl(url) {
-    return url.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
+    return url.replace(/\?ref=resume$/, "").replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
   }
 
   function dateValue(value) {
@@ -173,7 +173,7 @@
       achievements: (Array.isArray(row.achievements) ? row.achievements : [])
         .map((entry) => ({ text: clean(entry.description), phrase: clean(entry.linkPhrase), link: safeUrl(entry.link), linkText: clean(entry.linkText) || "Read more" }))
         .filter((entry) => entry.text),
-      download: safeUrl(row.resume_download_link) || safeUrl(data && data.contact && data.contact.resumeLink),
+      download: clean(data && data.contact && data.contact.resumeLink),
       summary,
       experience: newestFirst(Array.isArray(row.experience) ? row.experience : []).map((entry) => ({
         role: clean(entry.role || entry.title),
@@ -245,7 +245,7 @@
       r.location && contactItem("", "pin", r.location),
       r.linkedin && contactItem(r.linkedin, "linkedin", "LinkedIn", true),
       r.github && contactItem(r.github, "github", "GitHub", true),
-    ].filter(Boolean).join("") + `<li class="resume-print-only">${contactItem(PORTFOLIO, "link", "Portfolio", true).replace(/^<li>|<\/li>$/g, "")}</li>`;
+    ].filter(Boolean).join("") + `<li class="resume-print-only">${contactItem(`${PORTFOLIO}?ref=resume`, "link", "Portfolio", true).replace(/^<li>|<\/li>$/g, "")}</li>`;
 
     const actions = `<div class="resume-actions">${
       r.download

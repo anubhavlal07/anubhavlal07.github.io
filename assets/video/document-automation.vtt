@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.000
+This is my Document Automation Platform. It reads email attachments and runs four workflows: invoices, purchase order matching, support tickets and resume screening. The inputs here are sample emails with made up companies and people.
+
+00:00:16.653 --> 00:00:26.403
+In purchase order matching, Gemini extracts each invoice, and the platform compares it with the order. One is ready for payment, one goes to procurement review, and one is rejected.
+
+00:00:28.058 --> 00:00:40.188
+Opening the rejected invoice shows why. The discrepancy summary lists the problem line by line, such as a quantity of sixty billed against fifty ordered. A reviewer can edit the fields or override the decision.
+
+00:00:41.851 --> 00:00:47.991
+Support tickets are classified from the email, and urgent or uncertain ones are flagged for a person to review.
+
+00:00:49.638 --> 00:00:56.598
+Resume screening scores each candidate against the job description. The strongest match here moves to an interview, and the others are rejected.
+
+00:00:59.046 --> 00:01:05.096
+Everything is also available through a FastAPI backend, backed by Postgres. The code is on GitHub.

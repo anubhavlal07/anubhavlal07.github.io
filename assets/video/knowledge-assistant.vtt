@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.630
+This is my Enterprise Knowledge Assistant. It answers questions from company documents, with citations. Here it has two made up policy documents, one for human resources and one for customers.
+
+00:00:12.237 --> 00:00:19.587
+I ask about the leave policy. It searches by meaning and by keywords, re-ranks the passages, and Gemini writes an answer from them.
+
+00:00:21.007 --> 00:00:26.187
+Each claim carries a citation, so a reader can check it against the source document and page.
+
+00:00:26.799 --> 00:00:33.849
+Now a question the documents cannot answer. Instead of guessing, the assistant says it does not have that information.
+
+00:00:35.974 --> 00:00:42.494
+The same pipeline is also available as a FastAPI service. The code and evaluation results are on GitHub.

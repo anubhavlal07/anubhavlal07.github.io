@@ -639,6 +639,83 @@
   }
 }
 
+.case-study {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--measure);
+  margin: var(--space-8) auto 0;
+}
+
+.case-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.case-heading {
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-snug);
+}
+
+.case-section p {
+  color: var(--muted);
+}
+
+.case-section strong,
+.case-list h3 {
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.case-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-video {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.case-table {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.case-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.case-table th,
+.case-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-weight: 400;
+}
+
+.case-table thead th {
+  color: var(--faint);
+}
+
+.case-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.case-section .case-note {
+  font-size: var(--text-sm);
+}
+
 .project-more {
   display: grid;
   gap: var(--space-4);

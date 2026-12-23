@@ -147,6 +147,24 @@ Hardened it with retry and backoff, idempotency, dedupe hashing, dead-letter han
           </div>
         </section>
       </article>
+      <div class="case-study">
+      <section class="case-section" id="demo" aria-labelledby="demo-title">
+        <h2 class="case-heading" id="demo-title">Demo</h2>
+        <video class="case-video" controls preload="none" playsinline width="1280" height="800" poster="/assets/video/document-automation.jpg" aria-label="Document Automation Platform demo">
+          <source src="/assets/video/document-automation.mp4" type="video/mp4" />
+          <track kind="captions" src="/assets/video/document-automation.vtt" srclang="en" label="English" />
+        </video>
+        <p class="case-note">The voice-over is AI generated.</p>
+      </section>
+      <section class="case-section" id="problem" aria-labelledby="problem-title">
+        <h2 class="case-heading" id="problem-title">Problem</h2>
+        <p>Invoices, purchase order matching, resume screening and support tickets all arrive by email and are usually handled by hand. This platform runs all four on one shared pipeline.</p>
+      </section>
+      <section class="case-section" id="design" aria-labelledby="design-title">
+        <h2 class="case-heading" id="design-title">Design choices</h2>
+        <ul class="case-list" role="list"><li><h3>The model extracts, plain Python decides</h3><p>Matching and approval rules are ordinary code, so every decision is exact, explainable and unit tested.</p></li><li><h3>A replay cache for model calls</h3><p>Recorded responses make the demo repeatable and runnable without any credentials.</p></li><li><h3>One pipeline, four workflow plugins</h3><p>Ingestion, audit and human review are written once, and each workflow adds only its own schema, prompt and rules.</p></li></ul>
+      </section>
+      </div>
       <section class="project-more" id="more" aria-labelledby="more-title">
         <h2 class="project-more-heading" id="more-title">More projects</h2>
         <ul class="project-more-list" role="list">

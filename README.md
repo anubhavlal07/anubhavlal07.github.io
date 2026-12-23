@@ -193,3 +193,7 @@ Hosted on **GitHub Pages** at the custom domain in `CNAME`. There is no build st
 `main` publishes the site. When shell files change, bump `CACHE` in `sw.js` and the `?v=` number on the stylesheet and script links in
 `index.html` and `scripts/build-pages.mjs`, so returning visitors get the new version. After editing projects in the dashboard, run `node scripts/build-pages.mjs`
 (or wait for the nightly workflow) so the project pages and sitemap follow.
+
+## Case studies
+
+Project pages take their problem, design, evaluation, failure and demo sections from `assets/json/case-studies.json`; demo videos live in `assets/video/`. Run `node scripts/build-pages.mjs` after editing.

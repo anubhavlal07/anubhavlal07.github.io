@@ -41,6 +41,7 @@ const raw = {
   projects: await readJson("assets/json/projects.json"),
 };
 const content = normalize(raw);
+const caseStudies = await readJson("assets/json/case-studies.json").catch(() => ({}));
 const name = content.profile.name || "Anubhav Lal";
 const jobTitle = content.profile.title || "";
 const resumeLink = content.contact.resumeLink || "#";
@@ -161,6 +162,64 @@ function moreProjects(current) {
           ${items}
         </ul>
       </section>`;
+}
+
+const externalLink = ([label, url]) =>
+  `<p><a class="text-link" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a></p>`;
+
+const caseSection = (id, heading, body) => `<section class="case-section" id="${id}" aria-labelledby="${id}-title">
+        <h2 class="case-heading" id="${id}-title">${heading}</h2>
+        ${body}
+      </section>`;
+
+function caseStudy(project) {
+  const study = caseStudies[project.slug];
+  if (!study) return "";
+  const parts = [];
+  if (study.video) {
+    const base = `/assets/video/${esc(study.video)}`;
+    parts.push(
+      caseSection(
+        "demo",
+        "Demo",
+        `<video class="case-video" controls preload="none" playsinline width="1280" height="800" poster="${base}.jpg" aria-label="${esc(project.title)} demo">
+          <source src="${base}.mp4" type="video/mp4" />
+          <track kind="captions" src="${base}.vtt" srclang="en" label="English" />
+        </video>
+        <p class="case-note">The voice-over is AI generated.</p>`
+      )
+    );
+  }
+  if (study.problem) parts.push(caseSection("problem", "Problem", `<p>${esc(study.problem)}</p>`));
+  if (study.choices) {
+    parts.push(
+      caseSection(
+        "design",
+        "Design choices",
+        `<ul class="case-list" role="list">${study.choices.map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join("")}</ul>`
+      )
+    );
+  }
+  if (study.results) {
+    const { head, rows, note, link } = study.results;
+    parts.push(
+      caseSection(
+        "results",
+        "Evaluation results",
+        `<div class="case-table" tabindex="0" role="region" aria-labelledby="results-title"><table>
+          <thead><tr>${head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${esc(first)}</th>${rest.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div>
+        <p class="case-note">${esc(note)}</p>
+        ${externalLink(link)}`
+      )
+    );
+  }
+  if (study.failure) {
+    const { broke, fix, link } = study.failure;
+    parts.push(caseSection("failure", "A failure and its fix", `<p><strong>What broke.</strong> ${esc(broke)}</p><p><strong>The fix.</strong> ${esc(fix)}</p>${externalLink(link)}`));
+  }
+  return parts.length ? `<div class="case-study">\n      ${parts.join("\n      ")}\n      </div>` : "";
 }
 
 function page(project) {
@@ -304,6 +363,7 @@ function page(project) {
           </div>
         </section>${flowSection}
       </article>
+      ${caseStudy(project)}
       ${moreProjects(project)}
     </div>
   </main>

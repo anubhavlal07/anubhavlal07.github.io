@@ -2,28 +2,28 @@
   {
     "repo": "docling-project/docling",
     "name": "docling",
-    "stars": 72305,
+    "stars": 72337,
     "title": "Read the table cols attribute",
     "url": "https://github.com/docling-project/docling/pull/5259"
   },
   {
     "repo": "crewAIInc/crewAI",
     "name": "crewAI",
-    "stars": 62143,
+    "stars": 62161,
     "title": "Detect multimodal support for Claude 5",
     "url": "https://github.com/crewAIInc/crewAI/pull/9215"
   },
   {
     "repo": "rclone/rclone",
     "name": "rclone",
-    "stars": 61882,
+    "stars": 61894,
     "title": "Serve s3: wait for pending parts",
     "url": "https://github.com/rclone/rclone/pull/10278"
   },
   {
     "repo": "vbenjs/vue-vben-admin",
     "name": "vue-vben-admin",
-    "stars": 33961,
+    "stars": 33963,
     "title": "Bind VbenCheckbox through modelValue in forms",
     "url": "https://github.com/vbenjs/vue-vben-admin/pull/8529"
   },

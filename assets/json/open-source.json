@@ -2,35 +2,35 @@
   {
     "repo": "docling-project/docling",
     "name": "docling",
-    "stars": 72337,
+    "stars": 72357,
     "title": "Read the table cols attribute",
     "url": "https://github.com/docling-project/docling/pull/5259"
   },
   {
     "repo": "crewAIInc/crewAI",
     "name": "crewAI",
-    "stars": 62161,
+    "stars": 62170,
     "title": "Detect multimodal support for Claude 5",
     "url": "https://github.com/crewAIInc/crewAI/pull/9215"
   },
   {
     "repo": "rclone/rclone",
     "name": "rclone",
-    "stars": 61894,
+    "stars": 61903,
     "title": "Serve s3: wait for pending parts",
     "url": "https://github.com/rclone/rclone/pull/10278"
   },
   {
     "repo": "vbenjs/vue-vben-admin",
     "name": "vue-vben-admin",
-    "stars": 33963,
+    "stars": 33966,
     "title": "Bind VbenCheckbox through modelValue in forms",
     "url": "https://github.com/vbenjs/vue-vben-admin/pull/8529"
   },
   {
     "repo": "microsoft/semantic-kernel",
     "name": "semantic-kernel",
-    "stars": 28905,
+    "stars": 28907,
     "title": "Python: pass explicit None to optional kernel function parameters unchanged",
     "url": "https://github.com/microsoft/semantic-kernel/pull/14764"
   },

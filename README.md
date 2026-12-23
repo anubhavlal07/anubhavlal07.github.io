@@ -236,6 +236,5 @@ file and `scripts/build-pages.mjs` renders them, so an edit appears after the ne
 | `video_url`, `poster_url`, `captions_url` | site paths such as `/assets/video/cerebro.mp4`, or `https` URLs |
 
 Only `https` and site-relative URLs are rendered. Captions on another origin must be served with CORS
-headers (Supabase Storage public buckets are). If the table is missing, the request fails or it
-returns no rows, the previous JSON file is kept, so hiding every case study does not remove them; to do
-that, set the file to `{}` by hand.
+headers (Supabase Storage public buckets are). If the table is missing or the request fails, the previous JSON file is
+kept. A successful response with no visible rows clears it.

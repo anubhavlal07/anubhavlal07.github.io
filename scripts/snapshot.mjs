@@ -65,8 +65,8 @@ try {
   });
   if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
   const rows = await response.json();
-  const visible = Array.isArray(rows) ? rows.filter((row) => row && row.is_visible !== false && row.project_slug) : [];
-  if (visible.length === 0) throw new Error("no rows returned");
+  if (!Array.isArray(rows)) throw new Error("unexpected response");
+  const visible = rows.filter((row) => row && row.is_visible !== false && row.project_slug);
   const file = join(outDir, "case-studies.json");
   const next = JSON.stringify(Object.fromEntries(visible.map((row) => [row.project_slug, caseStudy(row)])), null, 2) + "\n";
   if ((await readFile(file, "utf8").catch(() => "")).replace(/\r\n/g, "\n") !== next) {

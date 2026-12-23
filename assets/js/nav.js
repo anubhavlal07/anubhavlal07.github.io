@@ -123,6 +123,21 @@
 
   if (scrollTop) scrollTop.innerHTML = icon("arrowUp");
 
+  if (location.hash.length > 1 && "ResizeObserver" in window) {
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const observer = new ResizeObserver(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+    const release = () => {
+      observer.disconnect();
+      inputs.forEach((type) => window.removeEventListener(type, release));
+    };
+    inputs.forEach((type) => window.addEventListener(type, release, { passive: true }));
+    observer.observe(document.body);
+    window.setTimeout(release, 5000);
+  }
+
   if (window.Site && typeof Site.onContent === "function" && brand) {
     Site.onContent((content) => {
       const name = content && content.profile && content.profile.name;

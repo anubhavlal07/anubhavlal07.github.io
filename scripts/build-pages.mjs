@@ -202,7 +202,7 @@ function demo(study, title) {
     "Demo",
     `<video class="case-video" controls preload="none" playsinline width="1280" height="800"${poster ? ` poster="${esc(poster)}"` : ""}${cors} aria-label="${esc(title)} demo">
           <source src="${esc(video)}" type="${type}" />${captions ? `
-          <track kind="captions" src="${esc(captions)}" srclang="en" label="English" />` : ""}
+          <track kind="captions" src="${esc(captions)}" srclang="en" label="English" default />` : ""}
         </video>
         <p class="case-note">The voice-over is AI generated.</p>`
   );

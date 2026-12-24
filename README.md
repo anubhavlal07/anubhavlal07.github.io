@@ -227,8 +227,7 @@ Local visits are recorded by `analytics.js` like any other visit.
 ## Deployment
 
 Hosted on **GitHub Pages** at the custom domain in `CNAME`. There is no build step: pushing to
-`main` publishes the site. When shell files change, bump `CACHE` in `sw.js` and the `?v=` number on the stylesheet and script links in
-`index.html` and `scripts/build-pages.mjs`, so returning visitors get the new version. After editing projects in the dashboard, run `node scripts/build-pages.mjs`
+`main` publishes the site. The site version lives in `VERSION` as major.feature.fix: major for a big redesign, feature for something new, fix for a bug or issue. When shell files change, run `node scripts/set-version.mjs major|feature|fix`. It updates `VERSION`, `CACHE` in `sw.js`, the `?v=` links and the project pages, so returning visitors get the new version. After editing projects in the dashboard, run `node scripts/build-pages.mjs`
 (or wait for the nightly workflow) so the project pages and sitemap follow.
 
 ## Case studies

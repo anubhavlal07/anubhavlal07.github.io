@@ -9,6 +9,7 @@ const readJson = async (path) => JSON.parse(await read(path));
 
 const host = (await read("CNAME").catch(() => "portfolio.anubhavlal.dev")).trim();
 const SITE = `https://${host}`;
+const VERSION = (await read("VERSION")).trim();
 const PERSON_ID = `${SITE}/#person`;
 const IMAGE_W = 1264;
 const IMAGE_H = 848;
@@ -334,12 +335,12 @@ function page(project) {
 
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=22" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=22" />
-  <link rel="stylesheet" href="/assets/css/nav.css?v=22" />
-  <link rel="stylesheet" href="/assets/css/work.css?v=22" />
-  <link rel="stylesheet" href="/assets/css/about.css?v=22" />
-  <link rel="stylesheet" href="/assets/css/resume.css?v=22" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=${VERSION}" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=${VERSION}" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=${VERSION}" />
+  <link rel="stylesheet" href="/assets/css/work.css?v=${VERSION}" />
+  <link rel="stylesheet" href="/assets/css/about.css?v=${VERSION}" />
+  <link rel="stylesheet" href="/assets/css/resume.css?v=${VERSION}" />
 
   <script type="application/ld+json">
     ${jsonLd(project, url, description, row)}
@@ -406,15 +407,15 @@ function page(project) {
     <article class="resume-dialog-inner" id="resume-dialog-body"></article>
   </dialog>
 
-  <script src="/assets/js/supabaseClient.js?v=22" defer></script>
-  <script src="/assets/js/icons.js?v=22" defer></script>
-  <script src="/assets/js/data.js?v=22" defer></script>
-  <script src="/assets/js/nav.js?v=22" defer></script>
-  <script src="/assets/js/motion.js?v=22" defer></script>
-  <script src="/assets/js/background.js?v=22" defer></script>
-  <script src="/assets/js/resume.js?v=22" defer></script>
-  <script src="/assets/js/disableInput.js?v=22" defer></script>
-  <script src="/assets/js/analytics.js?v=22" defer></script>
+  <script src="/assets/js/supabaseClient.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/icons.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/data.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/nav.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/motion.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/background.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/resume.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/disableInput.js?v=${VERSION}" defer></script>
+  <script src="/assets/js/analytics.js?v=${VERSION}" defer></script>
 </body>
 
 </html>

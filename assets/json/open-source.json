@@ -7,14 +7,14 @@
     {
       "repo": "Arize-ai/phoenix",
       "name": "phoenix",
-      "stars": 12776,
+      "stars": 12778,
       "title": "Keep every score from multi-score phoenix-evals evaluators",
       "url": "https://github.com/Arize-ai/phoenix/pull/17795"
     },
     {
       "repo": "comet-ml/opik",
       "name": "opik",
-      "stars": 23697,
+      "stars": 23703,
       "title": "Don't break LlamaIndex calls when Settings.llm can't be resolved",
       "url": "https://github.com/comet-ml/opik/pull/9517"
     },
@@ -28,21 +28,21 @@
     {
       "repo": "docling-project/docling",
       "name": "docling",
-      "stars": 72369,
+      "stars": 72371,
       "title": "Read the table cols attribute",
       "url": "https://github.com/docling-project/docling/pull/5259"
     },
     {
       "repo": "crewAIInc/crewAI",
       "name": "crewAI",
-      "stars": 62180,
+      "stars": 62189,
       "title": "Detect multimodal support for Claude 5",
       "url": "https://github.com/crewAIInc/crewAI/pull/9215"
     },
     {
       "repo": "pydantic/logfire",
       "name": "logfire",
-      "stars": 4613,
+      "stars": 4614,
       "title": "Return the connection from the logfire-api shim's instrument_sqlite3 and instrument_mysql",
       "url": "https://github.com/pydantic/logfire/pull/2777"
     },
@@ -63,7 +63,7 @@
     {
       "repo": "Arize-ai/openinference",
       "name": "openinference",
-      "stars": 1376,
+      "stars": 1378,
       "title": "Drop unset request parameters from invocation parameters",
       "url": "https://github.com/Arize-ai/openinference/pull/4262"
     }

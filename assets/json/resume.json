@@ -6,8 +6,8 @@
     "email": "anubhavlal.work@gmail.com",
     "phone": "+91 8578028430",
     "location": "Bangalore, India",
-    "resume_download_link": "https://drive.google.com/file/d/1BXEP9kkRrlpYe20ojHmEuMVNDtjU6NdK/view",
-    "summary": "Python Developer and AI Engineer with 3 years of experience building production FastAPI services, async REST APIs and microservices. Built a LangGraph multi-agent platform serving 500+ daily users and an enterprise RAG pipeline over 120K documents. Takes features from design to release with async APIs, Pydantic contracts, LLM evaluation, automated tests, Docker, CI/CD and AWS.",
+    "resume_download_link": "https://portfolio.anubhavlal.dev/assets/resume/Anubhav-Lal-Resume.pdf",
+    "summary": "Python Developer and AI Engineer with 3 years of experience building production FastAPI services, async REST APIs and microservices. Built LangGraph multi-agent systems and an enterprise RAG pipeline over 120K documents that raised answer groundedness from 71% to 92%. Takes features from design to release with async APIs, Pydantic contracts, LLM evaluation, automated tests, Docker, CI/CD and AWS.",
     "education": [
       {
         "id": "2",
@@ -49,7 +49,7 @@
         "endDate": "Sep 2026",
         "location": "",
         "startDate": "Jul 2025",
-        "description": "Key Achievements:\n• Built Etown, a production Generative AI multi-agent platform in Python, FastAPI and LangGraph that automates service discovery and booking for 500+ daily users.\n• Orchestrated LangGraph Member and Provider agents over async REST APIs, SSE streaming and microservices, with typed Pydantic contracts and OpenAPI documentation.\n• Developed 15+ custom agent tools for geospatial provider search, booking management, PostgreSQL queries and multi-step API workflows, reaching 95% tool-call accuracy.\n• Built context injection and prompt engineering logic that personalizes LLM prompts by user location, role and session state, improving relevance and routing across the agent graph.\n• Moved LLM and tool calls to asynchronous pipelines, cutting end-to-end latency by 30%.\n• Integrated Model Context Protocol (MCP) tools into agent workflows and shipped services with Docker and CI/CD."
+        "description": "Key Achievements:\n• Built production Generative AI agent services in Python, FastAPI and LangGraph.\n• Orchestrated LangGraph agents over async REST APIs, SSE streaming and microservices, with typed Pydantic contracts and OpenAPI documentation.\n• Built 15+ agent tools for PostgreSQL queries and multi-step API workflows, reaching 95% tool-call accuracy.\n• Built context injection and prompt engineering logic that improves prompt relevance and agent routing.\n• Moved LLM and tool calls to asynchronous pipelines, cutting end-to-end latency by 30%.\n• Integrated Model Context Protocol (MCP) tools into agent workflows and shipped services with Docker and CI/CD."
       },
       {
         "id": "2",

@@ -25,17 +25,17 @@
     "start_date": "Jul 2025",
     "end_date": "Sep 2026",
     "highlights": [
-      "Built Etown, a production Generative AI multi-agent platform in Python, FastAPI and LangGraph that automates service discovery and booking for 500+ daily users.",
-      "Orchestrated LangGraph Member and Provider agents over async REST APIs, SSE streaming and microservices, with typed Pydantic contracts and OpenAPI documentation.",
-      "Developed 15+ custom agent tools for geospatial provider search, booking management, PostgreSQL queries and multi-step API workflows, reaching 95% tool-call accuracy.",
-      "Built context injection and prompt engineering logic that personalizes LLM prompts by user location, role and session state, improving relevance and routing across the agent graph.",
+      "Built production Generative AI agent services in Python, FastAPI and LangGraph.",
+      "Orchestrated LangGraph agents over async REST APIs, SSE streaming and microservices, with typed Pydantic contracts and OpenAPI documentation.",
+      "Built 15+ agent tools for PostgreSQL queries and multi-step API workflows, reaching 95% tool-call accuracy.",
+      "Built context injection and prompt engineering logic that improves prompt relevance and agent routing.",
       "Moved LLM and tool calls to asynchronous pipelines, cutting end-to-end latency by 30%.",
       "Integrated Model Context Protocol (MCP) tools into agent workflows and shipped services with Docker and CI/CD."
     ],
     "display_order": 1,
     "is_visible": true,
     "created_at": "2026-01-25T13:10:11.88226+00:00",
-    "updated_at": "2026-12-22T15:15:42.764406+00:00",
+    "updated_at": "2026-12-25T15:31:02.803117+00:00",
     "include_in_resume": true
   },
   {

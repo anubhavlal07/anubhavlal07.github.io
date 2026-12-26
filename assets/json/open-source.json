@@ -1,69 +1,69 @@
 {
   "stats": {
-    "merged": 152,
-    "popular": 97
+    "merged": 154,
+    "popular": 99
   },
   "projects": [
     {
       "repo": "Arize-ai/phoenix",
       "name": "phoenix",
-      "stars": 12797,
+      "stars": 12810,
       "title": "Keep every score from multi-score phoenix-evals evaluators",
       "url": "https://github.com/Arize-ai/phoenix/pull/17795"
     },
     {
       "repo": "comet-ml/opik",
       "name": "opik",
-      "stars": 23715,
+      "stars": 23722,
       "title": "Don't break LlamaIndex calls when Settings.llm can't be resolved",
       "url": "https://github.com/comet-ml/opik/pull/9517"
     },
     {
       "repo": "livekit/agents",
       "name": "agents",
-      "stars": 16026,
+      "stars": 16039,
       "title": "Honor the language passed to STT.stream()",
       "url": "https://github.com/livekit/agents/pull/8471"
     },
     {
       "repo": "docling-project/docling",
       "name": "docling",
-      "stars": 72409,
+      "stars": 72443,
       "title": "Read the table cols attribute",
       "url": "https://github.com/docling-project/docling/pull/5259"
     },
     {
       "repo": "crewAIInc/crewAI",
       "name": "crewAI",
-      "stars": 62225,
+      "stars": 62259,
       "title": "Detect multimodal support for Claude 5",
       "url": "https://github.com/crewAIInc/crewAI/pull/9215"
     },
     {
       "repo": "pydantic/logfire",
       "name": "logfire",
-      "stars": 4617,
+      "stars": 4618,
       "title": "Return the connection from the logfire-api shim's instrument_sqlite3 and instrument_mysql",
       "url": "https://github.com/pydantic/logfire/pull/2777"
     },
     {
       "repo": "marimo-team/marimo",
       "name": "marimo",
-      "stars": 24053,
+      "stars": 24058,
       "title": "Don't treat class type parameters as refs in bases and body",
       "url": "https://github.com/marimo-team/marimo/pull/11792"
     },
     {
       "repo": "microsoft/semantic-kernel",
       "name": "semantic-kernel",
-      "stars": 28911,
+      "stars": 28915,
       "title": "Python: pass explicit None to optional kernel function parameters unchanged",
       "url": "https://github.com/microsoft/semantic-kernel/pull/14764"
     },
     {
       "repo": "Arize-ai/openinference",
       "name": "openinference",
-      "stars": 1380,
+      "stars": 1383,
       "title": "Drop unset request parameters from invocation parameters",
       "url": "https://github.com/Arize-ai/openinference/pull/4262"
     }

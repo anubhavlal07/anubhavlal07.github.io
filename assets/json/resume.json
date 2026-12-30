@@ -251,7 +251,7 @@
       }
     ],
     "created_at": "2026-01-26T11:56:52.569036+00:00",
-    "updated_at": "2026-12-29T09:22:57.488352+00:00",
+    "updated_at": "2026-12-29T19:49:24.542506+00:00",
     "auto_sync": true,
     "achievements": [
       {
@@ -263,10 +263,10 @@
       },
       {
         "id": "2",
-        "link": "",
-        "linkText": "",
+        "link": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanubhavlal07+-user%3Aanubhavlal07&type=pullrequests",
+        "linkText": "View pull requests",
         "linkPhrase": "",
-        "description": "Won 2nd place among 100+ participants in a cybersecurity hackathon by finding SQL injection and XSS flaws in target web apps, which led to the Supraja Technologies internship."
+        "description": "Merged bug fixes into open-source AI projects including crewAI, Arize Phoenix, Docling, Pydantic Logfire, Comet Opik and LiveKit Agents."
       }
     ]
   }
